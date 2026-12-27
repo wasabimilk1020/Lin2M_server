@@ -267,7 +267,7 @@ class WebSocketServer:
       event = "button_schedule"
       data = {
         btn_name: values,
-        "character_list": {name: characters[name] for name in selected_names}
+        "character_list": {name: handle for name, handle in characters.items() if name in selected_names}
       }
 
     # Socket.IO의 ACK는 이벤트 핸들러가 큐 등록을 끝냈다는 의미이며 루틴 결과를 기다리지 않는다.
