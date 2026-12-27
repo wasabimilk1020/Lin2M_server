@@ -1,0 +1,149 @@
+import datetime
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import Mock, patch
+
+import gevent
+import socketio
+
+import utils
+from server import WebSocketServer
+from web_server import StaticFrontend, WebServer
+
+
+class WebServerTest(unittest.TestCase):
+  def setUp(self):
+    tmp = tempfile.TemporaryDirectory()
+    self.addCleanup(tmp.cleanup)
+    self.root = Path(tmp.name)
+    self.buttons = self.root / "buttons"
+    self.buttons.mkdir()
+    self.images = self.root / "images"
+    self.images.mkdir()
+    self.dist = self.root / "dist"
+    self.dist.mkdir()
+    (self.dist / "index.html").write_text("web", encoding="utf-8")
+    config = dict(x=1, y=2, xRange=3, yRange=4, charging=1)
+    groups = {
+      pc: {"루틴": {"우편": dict(config, x=x), "혈맹": config},
+           "세팅": {"희귀분해ON": config, "희귀분해OFF": dict(config, charging=0)},
+           "묶음": {"모닝": {"commands": ["우편", "혈맹"]}},
+           "던전": {f"격전의섬{level}레벨": dict(config, subgroup="격전의섬", display_name=f"{level}레벨")
+                     for level in (60, 70)}}
+      for pc, x in (("PC01", 10), ("PC02", 20))}
+    for pc, group in groups.items():
+      utils.write_json(self.buttons / (pc + "_btn.json"), group)
+    self.ws = WebSocketServer(buttons_by_pc=groups, data_dir=self.root)
+    self.addCleanup(self.ws.cleanup)
+    self.emit = self.ws.sio.emit = Mock(side_effect=lambda *a, **kw: kw.get("callback", lambda: None)())
+    for i in (1, 2):
+      self.ws.connect(f"sid{i}", {"QUERY_STRING": f"computer_id=PC0{i}"})
+      self.ws.revAccount(f"sid{i}", {f"A{i}": 100+i, f"B{i}": 200+i})
+    self.ws.set_alerts(False)
+    self.emit.reset_mock()
+    self.web = WebServer(self.ws, port=0, dist=self.dist, token_path=self.root / "token")
+    self.web.controller.button_dir = self.buttons
+    self.web.controller.image_dir = self.images
+    self.control = self.web.controller
+    self.ws.web_observer = self.web.observe
+    self.addCleanup(self.web.stop)
+
+  def call(self, action, **args):
+    return self.control.dispatch({"action": action, **args})
+
+  def test_auth_and_sanitized_snapshot(self):
+    self.assertFalse(self.web.connect("bad", {}, {"token": "wrong"}))
+    self.assertFalse(self.web.request("bad", {"action": "run"})["ok"])
+    self.assertTrue(self.web.connect("web", {}, {"token": self.web.key}))
+    state = self.web.request("web", {"action": "snapshot"})["data"]
+    self.assertEqual(state["pcs"][0]["characters"], ["A1", "B1"])
+    self.assertNotIn("101", str(state))
+    self.assertEqual(state["pcs"][0]["groups"][2]["buttons"][0]["members"], ["우편", "혈맹"])
+    self.web.disconnect("web")
+    self.assertFalse(self.web.request("web", {"action": "snapshot"})["ok"])
+
+  def test_selected_commands_and_bundle(self):
+    self.call("select", pc="PC01", names=["B1"])
+    self.assertEqual(self.ws.selected_by_pc["PC01"], ("B1",))
+    self.assertEqual(self.call("run", pc="PC01", name="우편", all=True),
+                     {"PC01": "전송 완료", "PC02": "전송 완료"})
+    self.emit.assert_any_call("button_schedule", {"우편": [10,2,3,4,1], "character_list": {"B1": 201}}, to="sid1")
+    self.emit.assert_any_call("button_schedule", {"우편": [20,2,3,4,1], "character_list": {"A2": 102, "B2": 202}}, to="sid2")
+    self.assertEqual(self.call("run", pc="PC01", name="모닝"), {"PC01": "실행 중"})
+    self.ws.task_finished("sid1", "우편")
+    self.assertEqual(self.call("run", pc="PC01", name="모닝"), {"PC01": "전송 완료"})
+    self.assertEqual(self.ws.running["PC01"], {"우편", "혈맹"})
+
+  def test_shared_rare_and_status(self):
+    self.ws.on_event = Mock()
+    self.assertEqual(self.call("rare", pc="PC01", mask=5, all=True),
+                     {"PC01": "저장 완료", "PC02": "저장 완료"})
+    for pc in ("PC01", "PC02"):
+      self.assertEqual(utils.load_button_json(self.buttons / (pc + "_btn.json"))["세팅"]["희귀분해ON"]["charging"], 5)
+      self.ws.on_event.assert_any_call("rare_conditions", pc, 5)
+    self.call("run", pc="PC01", name="희귀분해ON")
+    self.assertEqual(self.emit.call_args.args[1]["희귀분해ON"][-1], 5)
+    self.call("interval", pc="PC01", minutes=12, all=True)
+    self.call("status", pc="PC01", enabled=True)
+    self.call("alerts", enabled=True)
+    snap = self.call("snapshot")
+    self.assertTrue(snap["alerts"])
+    self.assertEqual(snap["pcs"][0]["interval"], 12)
+    self.assertIsNotNone(snap["pcs"][0]["status"])
+
+  def test_history_reset_and_manual(self):
+    self.ws.execution_result("sid1", dict(button_name="우편", character_name="A1", result="ROUTINE_FAILED", message="실패"))
+    row, = self.call("history", day=datetime.date.today().isoformat())["records"]
+    self.ws.logEvent("sid1", ["실패", "A1", 0])
+    self.assertEqual(self.call("snapshot")["pcs"][0]["logs"]["A1"]["message"], "실패")
+    self.ws.reset_errors("PC01")  # PyQt의 reset도 웹에 반영
+    self.assertFalse(self.call("snapshot")["pcs"][0]["logs"])
+    self.assertFalse(self.call("snapshot")["errors"])
+    self.call("resolve", pc="PC01", id=row[0], stamp=row[6], manual=True)
+    self.assertEqual(self.call("history", day=datetime.date.today().isoformat())["records"][0][4], "MANUAL")
+    with self.assertRaises(ValueError):
+      self.call("delete_history", confirmed=False)
+
+  def test_diamonds_schedule_image(self):
+    self.ws.get_diamond("sid1", [123, "A1"])
+    self.call("game_server", pc="PC01", name="A1", value="서버A")
+    self.assertEqual(self.call("diamonds")[0][2:4], ("서버A", 123))
+    self.call("schedule")
+    self.call("dungeon", group="격전의섬", name="격전의섬70레벨")
+    self.assertEqual(self.call("snapshot")["dungeons"]["selected"]["격전의섬"], "격전의섬70레벨")
+    (self.images / "A1.png").write_bytes(b"\x89PNG\r\n\x1a\n" + b"test")
+    self.assertEqual(self.call("images", pc="PC01")[0]["name"], "A1")
+    self.assertTrue(self.call("image", pc="PC01", name="A1")["data"].startswith("data:image/png;base64,"))
+    with self.assertRaises(ValueError):
+      self.call("image", pc="PC02", name="A1")
+
+  def test_static_only_build_files(self):
+    (self.dist / "private.db").write_bytes(b"secret")
+    app = StaticFrontend(self.dist)
+    for path, expected in (("/", "200"), ("/private.db", "404"), ("/../token", "404"), ("/.git/config", "404")):
+      response = Mock()
+      app({"PATH_INFO": path, "REQUEST_METHOD": "GET"}, response)
+      self.assertTrue(response.call_args.args[0].startswith(expected))
+
+  def test_real_socketio_polling_and_events(self):
+    # Actual HTTP transport with no game network, independent Socket.IO client.
+    self.web.start()
+    port = self.web.listener.server_port
+    def exchange():
+      client = socketio.Client(reconnection=False)
+      try:
+        client.connect(f"http://127.0.0.1:{port}", auth={"token": self.web.key}, transports=["polling"], wait_timeout=3)
+        snap = client.call("request", {"action": "snapshot"}, timeout=3)
+        selected = client.call("request", {"action": "select", "pc": "PC01", "names": ["B1"]}, timeout=3)
+        return snap, selected
+      finally:
+        client.disconnect()
+    snap, selected = gevent.get_hub().threadpool.spawn(exchange).get(timeout=10)
+    self.assertTrue(snap["ok"])
+    self.assertTrue(selected["ok"])
+    self.assertEqual(self.ws.selected_by_pc["PC01"], ("B1",))
+
+
+if __name__ == "__main__":
+  unittest.main()

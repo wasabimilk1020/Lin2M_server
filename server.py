@@ -27,6 +27,7 @@ class WebSocketServer:
     self.host = host
     self.port = port
     self.on_event = on_event
+    self.web_observer = None
     self.sio = Server(async_mode='gevent', ping_interval=10, ping_timeout=20,always_connect=True)
     self.server = None
     self.pcList = {}  # 클라이언트 리스트 {"PC01": sid}
@@ -34,6 +35,7 @@ class WebSocketServer:
     self.characters_by_pc = {}  # 현재 연결에서 받은 캐릭터별 윈도우 핸들
     self.cleanup_done = False
     self.buttons_by_pc = {}
+    self.groups_by_pc = {}
     self.bundles_by_pc = {}
     self.selected_by_pc = {}
     self.running = {pc: set() for pc in buttons_by_pc}
@@ -66,8 +68,15 @@ class WebSocketServer:
         self.on_event(event, *args)
       except Exception:
         utils.logging.exception("서버 알림 처리 실패: %s", event)
+    if self.web_observer is not None:
+      try:
+        self.web_observer(event, *args)
+      except Exception:
+        utils.logging.exception("웹 알림 처리 실패: %s", event)
 
   def set_buttons(self, pc_id, groups):
+    self.groups_by_pc[pc_id] = {group: {name: config.copy() for name, config in items.items()}
+                               for group, items in groups.items()}
     self.buttons_by_pc[pc_id] = {
       name: config.copy()
       for group in utils.COMMAND_GROUPS
@@ -83,7 +92,10 @@ class WebSocketServer:
 
   def set_selection(self, pc_id, names):
     if pc_id in self.characters_by_pc:
-      self.selected_by_pc[pc_id] = tuple(names)
+      selected = tuple(names)
+      if self.selected_by_pc.get(pc_id) != selected:
+        self.selected_by_pc[pc_id] = selected
+        self.notify("selection_changed", pc_id, selected)
 
   def gui_snapshot(self):
     return {
@@ -97,6 +109,9 @@ class WebSocketServer:
       "status": self.scheduler.status,
       "intervals": self.scheduler.intervals.copy(),
       "dungeon_schedule": self.dungeon_schedule_state(),
+      "rare_masks": {pc: buttons[utils.RARE_ON]["charging"]
+                     for pc, buttons in self.buttons_by_pc.items() if utils.RARE_ON in buttons
+                     and "charging" in buttons[utils.RARE_ON]},
     }
 
   def dungeon_schedule_state(self):
@@ -454,6 +469,8 @@ class WebSocketServer:
   def reset_errors(self, pc):
     self.history.execute("DELETE FROM open_errors WHERE pc=?", (pc,))
     self.publish_errors()
+    self.set_selection(pc, list(self.characters_by_pc.get(pc, {})))
+    self.notify("display_reset", pc)
 
   def load_history(self, day):
     try:
@@ -536,13 +553,27 @@ def load_buttons():
   return buttons
 
 
-def main(host="192.168.50.29", port=5000, gui_port=GUI_PORT):
-  server = gui = None
+def main(host="192.168.50.29", port=5000, gui_port=GUI_PORT, web=False, web_port=5002, web_dir=None):
+  server = gui = web_service = None
   try:
     server = WebSocketServer(host, port, buttons_by_pc=load_buttons())
     server.runServer()
     gui = GuiServer(server, gui_port)
     gui.start()
+    if web:
+      from web_server import WebServer
+      try:
+        web_service = WebServer(server, port=web_port, dist=web_dir)
+        web_service.start()
+      except (OSError, ValueError) as exc:
+        utils.logging.exception("웹 관리 화면 시작 실패")
+        print(f"웹 관리 화면 시작 실패: {exc}. 기존 서버는 계속 실행합니다.", file=sys.stderr)
+        if web_service is not None:
+          web_service.stop()
+          web_service = None
+      else:
+        print(f"웹 관리 화면: http://127.0.0.1:{web_service.listener.server_port}/", flush=True)
+        print(f"접속 키 파일: {web_service.token_path}", flush=True)
     print(f"서버 실행 중 {host}:{server.server.server_port} / GUI 포트 {gui.listener.server_port}"
           " (종료 Ctrl+C)", flush=True)
     while server.server.started and gui.listener.started:
@@ -557,12 +588,22 @@ def main(host="192.168.50.29", port=5000, gui_port=GUI_PORT):
     return 1
   finally:
     try:
-      if gui is not None:
-        gui.stop()
+      if web_service is not None:
+        web_service.stop()
     finally:
-      if server is not None:
-        server.cleanup()
+      try:
+        if gui is not None:
+          gui.stop()
+      finally:
+        if server is not None:
+          server.cleanup()
 
 
 if __name__ == "__main__":
-  raise SystemExit(main())
+  import argparse
+  parser = argparse.ArgumentParser(description="Lin2M 서버")
+  parser.add_argument("--web", action="store_true", help="로컬 웹 관리 화면 활성화")
+  parser.add_argument("--web-port", type=int, default=5002)
+  parser.add_argument("--web-dir", help="React 빌드 dist 경로")
+  args = parser.parse_args()
+  raise SystemExit(main(web=args.web, web_port=args.web_port, web_dir=args.web_dir))

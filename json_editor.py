@@ -206,6 +206,15 @@ class JsonEditor(QWidget):
     saved[group][utils.RARE_ON]["charging"] = mask
     utils.write_json(self.json_file, saved)
 
+    self.apply_rare_options(mask)
+    self.tab_content.buttons_changed.emit(self.tab_name, current)
+
+  def apply_rare_options(self, mask):
+    """다른 관리 화면의 저장값을 반영하되 파일이나 서버에 다시 쓰지 않는다."""
+    current = self.tab_content.buttonsFromJson
+    group = next((g for g in utils.COMMAND_GROUPS if utils.RARE_ON in current.get(g, {})), None)
+    if group is None:
+      return
     current[group][utils.RARE_ON]["charging"] = mask
     table = self.tables.get((self.tab_name, group))
     if table is not None:
@@ -219,7 +228,6 @@ class JsonEditor(QWidget):
               item.setText(str(mask))
             break
     self.tab_content.update_rare_tooltip()
-    self.tab_content.buttons_changed.emit(self.tab_name, current)
 
   def save_json(self, all_tabs=False):
     """현재 탭 또는 전체 탭의 JSON 데이터를 저장."""

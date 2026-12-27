@@ -311,6 +311,14 @@ class TabContents(QWidget):
   def selected_names(self):
     return [name for name, row in self.rowId.items() if row.checkState(0) == Qt.Checked]
 
+  def apply_selection(self, names):
+    selected = set(names)
+    with QSignalBlocker(self.tree_widget):
+      for name, row in self.rowId.items():
+        row.setCheckState(0, Qt.Checked if name in selected else Qt.Unchecked)
+      if self.header_item is not None:
+        self.header_item.setCheckState(0, Qt.Checked if all(n in selected for n in self.rowId) else Qt.Unchecked)
+
   def setup_buttons(self):
     self.is_online = False
     self.restart_dialog = None
@@ -837,6 +845,10 @@ class TabContents(QWidget):
 
   def reset_status_and_log(self):
     self.reset_requested.emit(self.tab_name)
+    self.apply_display_reset()
+    self.selection_changed.emit(self.tab_name, self.selected_names())
+
+  def apply_display_reset(self):
     with QSignalBlocker(self.tree_widget):
       for row in self.rowId.values():
         row.setText(2, "")
@@ -845,7 +857,6 @@ class TabContents(QWidget):
         row.setCheckState(0, Qt.Checked)
       if self.header_item is not None:
         self.header_item.setCheckState(0, Qt.Checked)
-    self.selection_changed.emit(self.tab_name, self.selected_names())
     self.activity.show_all()
     self.update_tab_status()
 

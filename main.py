@@ -25,6 +25,9 @@ class GuiBridge(QObject):
       "errors": self.show_errors,
       "log": self.tabs.addLog,
       "set_account": self.set_account,
+      "display_reset": lambda pc: self.tabs.tab_contents[pc].apply_display_reset(),
+      "selection_changed": lambda pc, names: self.tabs.tab_contents[pc].apply_selection(names),
+      "rare_conditions": lambda pc, mask: self.tabs.tab_contents[pc].json_editor.apply_rare_options(mask),
       "client_status": self.client_status,
       "command_sent": self.tabs.start_animation,
       "task_finished": self.tabs.stop_animation,
@@ -82,6 +85,8 @@ class GuiBridge(QObject):
       self.tabs.set_account(pc, state["accounts"].get(pc), state["selected"].get(pc, []))
       tab.show_interval(state.get("intervals", {}).get(pc, STATUS_MINUTES))
       tab.show_status_schedule(*state["status"].get(pc, (None, None)))
+      if pc in state.get("rare_masks", {}):
+        tab.json_editor.apply_rare_options(state["rare_masks"][pc])
       for button in state["running"].get(pc, []):
         tab.start_animation(button)
     table = self.window.schedule_table
