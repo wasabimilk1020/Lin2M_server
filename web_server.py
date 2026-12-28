@@ -1,10 +1,14 @@
 """웹 관리 인터페이스. 게임 Socket.IO 및 PyQt TCP와 별도의 로컬 포트."""
 import base64
+import copy
 import datetime
+import hashlib
+import json
 import logging
 import mimetypes
 import secrets
 import socket
+import tempfile
 from pathlib import Path
 
 import gevent
@@ -119,7 +123,7 @@ class WebController:
     return event in ("log", "set_account", "client_status", "command_sent", "task_finished",
                      "errors", "alerts", "schedule_times", "dungeon_schedule", "status_interval",
                      "status_schedule", "selection_changed", "rare_conditions", "history_changed",
-                     "history_deleted", "diamond_changed", "captured_image", "display_reset")
+                     "history_deleted", "diamond_changed", "captured_image", "display_reset", "buttons_changed")
 
   def snapshot(self):
     server = self.server
@@ -227,6 +231,113 @@ class WebController:
     server.set_buttons(pc, current)
     server.notify("rare_conditions", pc, mask)
 
+  @staticmethod
+  def button_version(groups):
+    # 명령의 순서도 변경 감지 대상이다. 설정 키의 순서만 무시한다.
+    ordered = [(group, list(items.items())) for group, items in groups.items()]
+    return hashlib.sha256(json.dumps(ordered, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+  def button_config(self, pc):
+    groups = self.server.groups_by_pc[pc]
+    return {
+      "groups": [{"name": group, "rows": [{"name": name, "config": copy.deepcopy(config)}
+                 for name, config in items.items()]} for group, items in groups.items()],
+      "versions": {owner: self.button_version(data)
+                   for owner, data in self.server.groups_by_pc.items()},
+    }
+
+  @staticmethod
+  def validate_button_config(groups):
+    if not isinstance(groups, list):
+      raise ValueError("잘못된 버튼 설정")
+    data = {}
+    seen = set()
+    valid_groups = (*utils.COMMAND_GROUPS, utils.BUNDLE_GROUP)
+    for group in groups:
+      if not isinstance(group, dict) or group.get("name") not in valid_groups:
+        raise ValueError("잘못된 버튼 그룹")
+      name, rows = group["name"], group.get("rows")
+      if name in data or not isinstance(rows, list):
+        raise ValueError("중복되거나 잘못된 버튼 그룹")
+      data[name] = {}
+      for row in rows:
+        if not isinstance(row, dict):
+          raise ValueError("잘못된 버튼 행")
+        button, config = row.get("name"), row.get("config")
+        if not isinstance(button, str) or not button.strip() or len(button) > 100:
+          raise ValueError(f"{name}: 버튼 이름을 확인해 주세요.")
+        if button in seen or button == "status_check_button":
+          raise ValueError(f"중복 또는 예약된 버튼 이름: {button}")
+        seen.add(button)
+        if not isinstance(config, dict):
+          raise ValueError(f"{button}: 잘못된 버튼 설정")
+        if name == utils.BUNDLE_GROUP:
+          data[name][button] = {"commands": config.get("commands")}
+          continue
+        values = {}
+        for key in ("x", "y", "xRange", "yRange", "charging"):
+          value = config.get(key, 0)
+          if type(value) is not int:
+            raise ValueError(f"{button}: {key} 값은 정수여야 합니다.")
+          values[key] = value
+        if button == utils.RARE_ON:
+          utils.rare_condition_mask(values["charging"])
+        elif button == utils.RARE_OFF:
+          values["charging"] = 0
+        for key in ("subgroup", "display_name"):
+          value = config.get(key, "")
+          if not isinstance(value, str):
+            raise ValueError(f"{button}: 잘못된 {key} 값")
+          if value.strip():
+            values[key] = value.strip()
+        data[name][button] = values
+    return utils.normalize_button_data(data)
+
+  def save_button_config(self, payload):
+    targets = self.targets(payload)
+    if payload.get("all") and payload.get("confirmed") is not True:
+      raise ValueError("전체 PC 덮어쓰기 확인이 필요합니다.")
+    versions = payload.get("versions")
+    if not isinstance(versions, dict):
+      raise ValueError("저장 전 버튼 설정을 다시 불러와 주세요.")
+    groups = self.validate_button_config(payload.get("groups"))
+    # 전체 저장의 유효성 및 편집 충돌을 모든 대상에서 먼저 확인한다.
+    for pc in targets:
+      current = self.server.groups_by_pc[pc]
+      path = self.button_dir / f"{pc}_btn.json"
+      try:
+        saved = utils.load_button_json(path)
+      except (OSError, ValueError):
+        raise ValueError(f"{pc}: 기존 JSON을 읽을 수 없습니다.") from None
+      version = self.button_version(current)
+      if self.button_version(saved) != version:
+        raise ValueError(f"{pc}: JSON 파일이 외부에서 변경되었습니다. 서버 재시작 후 다시 불러와 주세요.")
+      if versions.get(pc) != version:
+        raise ValueError(f"{pc}: 다른 곳에서 버튼 설정이 변경되었습니다. 다시 불러와 주세요.")
+      if pc in self.pending:
+        raise ValueError(f"{pc}: 명령 전송 중입니다. 잠시 후 저장해 주세요.")
+
+    results = {}
+    for pc in targets:
+      path = self.button_dir / f"{pc}_btn.json"
+      temp = None
+      try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, suffix=".tmp", delete=False) as f:
+          temp = Path(f.name)
+        utils.write_json(temp, groups)
+        temp.replace(path)
+      except OSError:
+        logging.exception("버튼 설정 저장 실패: %s", pc)
+        results[pc] = "저장 실패"
+        continue
+      finally:
+        if temp is not None:
+          temp.unlink(missing_ok=True)
+      self.server.set_buttons(pc, groups)
+      self.server.notify("buttons_changed", pc, groups)
+      results[pc] = "저장 완료"
+    return results
+
   def image_names(self, pc):
     names = set(self.server.characters_by_pc.get(pc, {}))
     names.update(r[1] for r in self.server.diamonds.records() if r[0] == pc)
@@ -252,6 +363,10 @@ class WebController:
     s = self.server
     if action == "snapshot":
       return self.snapshot()
+    if action == "button_config":
+      return self.button_config(self.pc(payload.get("pc")))
+    if action == "save_button_config":
+      return self.save_button_config(payload)
     if action == "run":
       return self.run(payload)
     if action == "select":
@@ -417,7 +532,7 @@ class WebServer:
     try:
       result = self.controller.dispatch(payload)
       # 상태 변동 여부를 기존 notify로 전달하고, 오류 없는 응답만 전송한다.
-      if payload.get("action") not in ("snapshot", "history", "report", "diamonds", "images", "image"):
+      if payload.get("action") not in ("snapshot", "history", "report", "diamonds", "images", "image", "button_config"):
         self.queue_state()
       return {"ok": True, "data": result}
     except (ValueError, TypeError) as exc:

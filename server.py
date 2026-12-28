@@ -109,6 +109,7 @@ class WebSocketServer:
       "status": self.scheduler.status,
       "intervals": self.scheduler.intervals.copy(),
       "dungeon_schedule": self.dungeon_schedule_state(),
+      "button_configs": self.groups_by_pc,
       "rare_masks": {pc: buttons[utils.RARE_ON]["charging"]
                      for pc, buttons in self.buttons_by_pc.items() if utils.RARE_ON in buttons
                      and "charging" in buttons[utils.RARE_ON]},

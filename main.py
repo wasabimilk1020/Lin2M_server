@@ -1,3 +1,4 @@
+import json
 import logging
 import sys
 
@@ -27,6 +28,7 @@ class GuiBridge(QObject):
       "set_account": self.set_account,
       "display_reset": lambda pc: self.tabs.tab_contents[pc].apply_display_reset(),
       "selection_changed": lambda pc, names: self.tabs.tab_contents[pc].apply_selection(names),
+      "buttons_changed": self.apply_button_config,
       "rare_conditions": lambda pc, mask: self.tabs.tab_contents[pc].json_editor.apply_rare_options(mask),
       "client_status": self.client_status,
       "command_sent": self.tabs.start_animation,
@@ -68,6 +70,12 @@ class GuiBridge(QObject):
     self.history.records_requested.connect(server.load_history)
     self.history.delete_requested.connect(server.delete_history)
 
+  def apply_button_config(self, pc, groups):
+    tab = self.tabs.tab_contents[pc]
+    if json.dumps(tab.buttonsFromJson) != json.dumps(groups):
+      tab.json_editor.reload_tables(groups)
+      tab.load_buttons(groups, notify_server=False)
+
   def show_dungeon_schedule(self, state):
     self.window.schedule_table.set_dungeons(state)
     for tab in self.tabs.tab_contents.values():
@@ -81,6 +89,8 @@ class GuiBridge(QObject):
     self.history.show_alerts(state.get("alerts", True))
     self.show_errors(state.get("errors", []))
     for pc, tab in self.tabs.tab_contents.items():
+      if pc in state.get("button_configs", {}):
+        self.apply_button_config(pc, state["button_configs"][pc])
       self.client_status("ON" if pc in state["online"] else "OFF", pc)
       self.tabs.set_account(pc, state["accounts"].get(pc), state["selected"].get(pc, []))
       tab.show_interval(state.get("intervals", {}).get(pc, STATUS_MINUTES))

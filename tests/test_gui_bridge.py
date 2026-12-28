@@ -63,6 +63,25 @@ class GuiBridgeTest(unittest.TestCase):
     self.tab.reset_status_and_log()
     self.assertEqual(self.ws.selected_by_pc["PC01"], ("A", "B"))
 
+  def test_web_editor_updates_pyqt_without_sending_commands(self):
+    from web_server import WebController
+    control = WebController(self.ws)
+    data = control.dispatch({"action": "button_config", "pc": "PC01"})
+    routines = next(g for g in data["groups"] if g["name"] == "루틴")
+    routines["rows"][0]["config"] = dict(routines["rows"][0]["config"], x=99)
+    routines["rows"].append({"name": "추가버튼", "config": {"x": 4}})
+    self.assertEqual(control.dispatch({"action": "save_button_config", "pc": "PC01", **data}),
+      {"PC01": "저장 완료"})
+    self.app.processEvents()
+    table = self.tab.json_editor.tables[("PC01", "루틴")]
+    self.assertEqual(table.item(0, 1).text(), "99")
+    self.assertIn("추가버튼", self.tab.button_widgets)
+    self.assertEqual(self.ws.buttons_by_pc["PC01"]["우편"]["x"], 99)
+    self.ws.sio.emit.assert_not_called()
+    self.tab.button_widgets["우편"].click()
+    self.ws.sio.emit.assert_called_once_with("button_schedule",
+      {"우편": [99, 20, 3, 4, 5], "character_list": {"A": 11, "B": 12}}, to="sid")
+
   def test_history_refresh_and_confirmed_delete(self):
     history = self.win.execution_history
     self.ws.execution_result("sid", dict(button_name="우편", character_name="A", result="SUCCESS"))

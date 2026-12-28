@@ -195,6 +195,96 @@ class WebServerTest(unittest.TestCase):
     with self.assertRaises(ValueError):
       self.call("image", pc="PC02", name="A1")
 
+  def test_button_config_save_updates_file_runtime_and_snapshot(self):
+    self.ws.on_event = Mock()
+    data = self.call("button_config", pc="PC01")
+    routines = next(g for g in data["groups"] if g["name"] == "루틴")
+    routines["rows"] = list(reversed(routines["rows"]))
+    routines["rows"][1]["config"] = dict(routines["rows"][1]["config"], x=66)
+    routines["rows"].append({"name": "새루틴", "config": {"x": 17, "subgroup": "새그룹", "display_name": "새 이름"}})
+    result = self.call("save_button_config", pc="PC01", **data)
+    self.assertEqual(result, {"PC01": "저장 완료"})
+    self.emit.assert_not_called()
+    loaded = utils.load_button_json(self.buttons / "PC01_btn.json")
+    self.assertEqual(list(loaded["루틴"]), ["혈맹", "우편", "새루틴"])
+    self.assertEqual(self.ws.buttons_by_pc["PC01"]["우편"]["x"], 66)
+    self.assertEqual(self.ws.buttons_by_pc["PC02"]["우편"]["x"], 20)
+    self.assertEqual(loaded, self.ws.groups_by_pc["PC01"])
+    self.ws.on_event.assert_any_call("buttons_changed", "PC01", loaded)
+    pc = self.call("snapshot")["pcs"][0]
+    self.assertIn({"name": "새루틴", "label": "새 이름", "subgroup": "새그룹"}, pc["groups"][0]["buttons"])
+    self.call("run", pc="PC01", name="우편")
+    self.emit.assert_called_once_with("button_schedule", {"우편": [66, 2, 3, 4, 1],
+      "character_list": {"A1": 101, "B1": 201}}, to="sid1")
+
+  def test_config_copy_all_and_stale_version(self):
+    data = self.call("button_config", pc="PC01")
+    with self.assertRaisesRegex(ValueError, "덮어쓰기"):
+      self.call("save_button_config", pc="PC01", all=True, **data)
+    self.call("rare", pc="PC02", mask=5)
+    with self.assertRaisesRegex(ValueError, "PC02"):
+      self.call("save_button_config", pc="PC01", all=True, confirmed=True, **data)
+    self.assertEqual(self.ws.buttons_by_pc["PC02"]["우편"]["x"], 20)
+    data = self.call("button_config", pc="PC01")
+    # Reorder a bundle and set its own command coordinates.
+    bundles = next(g for g in data["groups"] if g["name"] == "묶음")
+    bundles["rows"][0]["config"] = {"commands": ["혈맹", "우편"]}
+    self.assertEqual(self.call("save_button_config", pc="PC01", all=True, confirmed=True, **data),
+      {"PC01": "저장 완료", "PC02": "저장 완료"})
+    for pc in ("PC01", "PC02"):
+      self.assertEqual(self.ws.bundles_by_pc[pc]["모닝"], ("혈맹", "우편"))
+      self.assertEqual(self.ws.buttons_by_pc[pc]["우편"]["x"], 10)
+      self.assertEqual(utils.load_button_json(self.buttons / f"{pc}_btn.json"), self.ws.groups_by_pc[pc])
+
+  def test_config_validation_and_no_partial_save_on_invalid_payload(self):
+    import copy
+    data = self.call("button_config", pc="PC01")
+    original = (self.buttons / "PC01_btn.json").read_bytes()
+    for bad_value in ("10", 1.5, True, None):
+      invalid = copy.deepcopy(data)
+      invalid["groups"][0]["rows"][0]["config"]["x"] = bad_value
+      with self.assertRaisesRegex(ValueError, "정수"):
+        self.call("save_button_config", pc="PC01", **invalid)
+    invalid = copy.deepcopy(data)
+    invalid["groups"][0]["rows"].append(invalid["groups"][0]["rows"][0])
+    with self.assertRaisesRegex(ValueError, "중복"):
+      self.call("save_button_config", pc="PC01", **invalid)
+    invalid = copy.deepcopy(data)
+    next(g for g in invalid["groups"] if g["name"] == "묶음")["rows"][0]["config"]["commands"] = ["우편", "없음"]
+    with self.assertRaisesRegex(ValueError, "묶음"):
+      self.call("save_button_config", pc="PC01", **invalid)
+    invalid = copy.deepcopy(data)
+    next(g for g in invalid["groups"] if g["name"] == "세팅")["rows"][0]["config"]["charging"] = 0
+    with self.assertRaisesRegex(ValueError, "1~7"):
+      self.call("save_button_config", pc="PC01", **invalid)
+    self.assertEqual((self.buttons / "PC01_btn.json").read_bytes(), original)
+    self.assertFalse(self.web.request("bad", {"action": "button_config", "pc": "PC01"})["ok"])
+
+  def test_config_detects_external_disk_order_change(self):
+    data = self.call("button_config", pc="PC01")
+    path = self.buttons / "PC01_btn.json"
+    external = utils.load_button_json(path)
+    external["루틴"] = dict(reversed(list(external["루틴"].items())))
+    utils.write_json(path, external)
+    with self.assertRaisesRegex(ValueError, "변경"):
+      self.call("save_button_config", pc="PC01", **data)
+    self.assertEqual(list(utils.load_button_json(path)["루틴"]), ["혈맹", "우편"])
+
+  def test_config_write_failure_keeps_failed_pc_runtime_and_file(self):
+    data = self.call("button_config", pc="PC01")
+    old = (self.buttons / "PC02_btn.json").read_bytes()
+    replace = Path.replace
+    def replace_one(path, target):
+      if target.name == "PC02_btn.json":
+        raise OSError("test save failure")
+      return replace(path, target)
+    with patch.object(Path, "replace", replace_one):
+      result = self.call("save_button_config", pc="PC01", all=True, confirmed=True, **data)
+    self.assertEqual(result, {"PC01": "저장 완료", "PC02": "저장 실패"})
+    self.assertEqual((self.buttons / "PC02_btn.json").read_bytes(), old)
+    self.assertEqual(self.ws.buttons_by_pc["PC02"]["우편"]["x"], 20)
+    self.assertEqual(list(self.buttons.glob("*.tmp")), [])
+
   def test_static_only_build_files(self):
     (self.dist / "private.db").write_bytes(b"secret")
     app = StaticFrontend(self.dist)

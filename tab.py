@@ -471,15 +471,16 @@ class TabContents(QWidget):
     if self.tab_container.tabToolTip(index) != tooltip:
       self.tab_container.setTabToolTip(index, tooltip)
 
-  def load_buttons(self): #json으로 저장 되어 있는 버튼 로드.
-    try:
-      button_data = utils.load_button_json(f"./json_files/PC_buttons/{self.tab_name}_btn.json")
-    except FileNotFoundError:
-      print(f"{self.tab_name} JSON 파일이 없음")
-      return
-    except ValueError as e:
-      print(f"{self.tab_name} JSON 파일의 형식이 잘못됨: {e}")
-      return
+  def load_buttons(self, button_data=None, notify_server=True): #json으로 저장 되어 있는 버튼 로드.
+    if button_data is None:
+      try:
+        button_data = utils.load_button_json(f"./json_files/PC_buttons/{self.tab_name}_btn.json")
+      except FileNotFoundError:
+        print(f"{self.tab_name} JSON 파일이 없음")
+        return
+      except ValueError as e:
+        print(f"{self.tab_name} JSON 파일의 형식이 잘못됨: {e}")
+        return
 
     # 실행 중인 버튼은 재생성 전에 애니메이션을 정리하고 새 위젯에 복원
     running_buttons = [name for name in self.animations if name in self.button_widgets]
@@ -489,7 +490,10 @@ class TabContents(QWidget):
       animation.deleteLater()
 
     self.buttonsFromJson = button_data
-    self.buttons_changed.emit(self.tab_name, button_data)
+    if notify_server:
+      self.buttons_changed.emit(self.tab_name, button_data)
+    else:
+      self.activity.update_tree()
     self.button_widgets.clear()
     self.button_group_widgets.clear()
     self.create_button(self.dungeon_grid_layout, button_data.get("던전", {}))
