@@ -5,6 +5,7 @@ import sys
 from PyQt5.QtCore import QObject, Qt, pyqtSignal, pyqtSlot
 from PyQt5.QtWidgets import QApplication, QMessageBox, QPushButton
 
+import utils
 from gui_client import GuiClient
 from gui_main import MainWindow
 from shared import ROUTINES, STATUS_MINUTES
@@ -34,7 +35,7 @@ class GuiBridge(QObject):
       "command_sent": self.tabs.start_animation,
       "task_finished": self.tabs.stop_animation,
       "captured_image": self.tabs.image_layout,
-      "schedule_times": window.schedule_table.set_time,
+      "schedule_times": self.show_schedule_times,
       "dungeon_schedule": self.show_dungeon_schedule,
       "status_interval": lambda pc, minutes: self.tabs.tab_contents[pc].show_interval(minutes),
       "status_schedule": self.show_status_schedule,
@@ -76,6 +77,10 @@ class GuiBridge(QObject):
       tab.json_editor.reload_tables(groups)
       tab.load_buttons(groups, notify_server=False)
 
+  def show_schedule_times(self, rows):
+    self.window.schedule_table.set_time(rows)
+    self.window.schedule_set_btn.setStyleSheet(utils.toggle_button_style(any(rows)))
+
   def show_dungeon_schedule(self, state):
     self.window.schedule_table.set_dungeons(state)
     for tab in self.tabs.tab_contents.values():
@@ -99,8 +104,7 @@ class GuiBridge(QObject):
         tab.json_editor.apply_rare_options(state["rare_masks"][pc])
       for button in state["running"].get(pc, []):
         tab.start_animation(button)
-    table = self.window.schedule_table
-    table.set_time(state["times"])
+    self.show_schedule_times(state["times"])
     self.show_dungeon_schedule(state["dungeon_schedule"])
     self.window.diamond_status.refresh()
     self.history.refresh()

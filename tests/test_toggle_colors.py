@@ -35,6 +35,7 @@ class ToggleColorsTest(unittest.TestCase):
   def test_initial_and_restored_states(self):
     self.assert_color(self.tab.run_btn, False)
     self.assert_color(self.alert, True)
+    self.assert_color(self.window.schedule_set_btn, False)
     self.bridge.restore({
       "alerts": False, "online": [], "accounts": {}, "selected": {},
       "status": {"PC01": ("12:00", "status_check_button")}, "running": {},
@@ -43,8 +44,29 @@ class ToggleColorsTest(unittest.TestCase):
     self.assert_color(self.tab.run_btn, True)
     self.assert_color(self.other.run_btn, False)
     self.assert_color(self.alert, False)
+    self.assert_color(self.window.schedule_set_btn, False)
     self.server.set_status.assert_not_called()
     self.server.set_alerts.assert_not_called()
+
+  def test_schedule_color_changes_only_on_server_state(self):
+    button = self.window.schedule_set_btn
+    self.assert_color(button, False)
+    button.click()
+    self.server.set_time.assert_called_once_with()
+    self.assert_color(button, False)
+    self.bridge.notify("schedule_times", [["12:00"]])
+    self.assert_color(button, True)
+    self.assertEqual(self.window.schedule_table.tables[0].item(0, 0).text(), "12:00")
+    self.bridge.notify("schedule_times", [])
+    self.assert_color(button, False)
+    self.assertIsNone(self.window.schedule_table.tables[0].item(0, 0))
+    self.bridge.restore({
+      "online": [], "accounts": {}, "selected": {}, "status": {}, "running": {},
+      "times": [["13:00"]], "dungeon_schedule": {"options": {}, "selected": DUNGEON_DEFAULTS}
+    })
+    self.assert_color(button, True)
+    self.assertEqual(self.window.schedule_table.tables[0].item(0, 0).text(), "13:00")
+    self.server.set_time.assert_called_once_with()
 
   def test_color_changes_only_on_server_state(self):
     self.tab.run_btn.click()
