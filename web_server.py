@@ -13,11 +13,12 @@ from socketio import Server, WSGIApp
 
 import utils
 from shared import ROUTINES, STATUS_MINUTES, MAX_STATUS_MINUTES
-from storage import RESULT_LABELS, FAILURE_RESULTS, retention_start
+from storage import RESULT_LABELS, FAILURE_RESULTS, STATUS_BUTTON, EXCLUDED_BUTTONS, retention_start
 
 WEB_HOST = "127.0.0.1"
 WEB_PORT = 5002
 MAX_IMAGE = 4 * 1024 * 1024
+ERROR_EVENTS = frozenset(("request_failed", "save_failed", "delete_failed", "history_error", "diamond_error"))
 
 
 def access_key(path):
@@ -92,6 +93,7 @@ class WebController:
     self.diamond_rev = 0
     self.image_rev = 0
     self.pending = set()
+    self.server_errors = []
 
   def observe(self, event, *args):
     if event == "log":
@@ -138,7 +140,7 @@ class WebController:
       accounts = raw["accounts"].get(pc, {})
       pcs.append({
         "id": pc, "online": pc in raw["online"],
-        "characters": list(accounts), "selected": list(raw["selected"].get(pc, ())),
+        "characters": list(accounts), "accountKnown": pc in raw["accounts"], "selected": list(raw["selected"].get(pc, ())),
         "running": raw["running"].get(pc, []), "logs": self.logs.get(pc, {}),
         "groups": groups, "rareMask": raw["rare_masks"].get(pc),
         "interval": raw["intervals"].get(pc, STATUS_MINUTES),
@@ -149,7 +151,8 @@ class WebController:
             "today": datetime.date.today().isoformat(),
             "historyRev": self.history_rev, "diamondRev": self.diamond_rev,
             "imageRev": self.image_rev, "resultLabels": RESULT_LABELS,
-            "failureResults": sorted(FAILURE_RESULTS)}
+            "failureResults": sorted(FAILURE_RESULTS), "excludedButtons": sorted(EXCLUDED_BUTTONS),
+            "serverErrors": self.server_errors.copy()}
 
   def pc(self, value):
     if not isinstance(value, str) or value not in self.server.buttons_by_pc:
@@ -291,13 +294,29 @@ class WebController:
       if s.dungeon_schedule.get(group) != command:
         raise ValueError("던전 예약 저장 실패")
       return None
-    if action == "history":
+    if action in ("history", "report"):
       day = datetime.date.fromisoformat(payload.get("day", ""))
       today = datetime.date.today()
       if not retention_start(today) <= day <= today:
         raise ValueError("최근 30일만 조회할 수 있습니다.")
       records = s.history.records(day)
-      return {"records": records[:10000], "truncated": len(records) > 10000}
+      if action == "report":
+        # 표는 전체 일자의 최신 결과를 집계한다. 상세 이력의 전송 제한과 무관하다.
+        latest = {}
+        for row in records:
+          if row[3] != STATUS_BUTTON:
+            latest.setdefault(tuple(row[1:4]), row)
+        return {"records": list(latest.values())}
+      pc = self.pc(payload["pc"]) if "pc" in payload else None
+      name, routine = payload.get("name"), payload.get("routine")
+      if any(value is not None and not isinstance(value, str) for value in (name, routine)):
+        raise ValueError("잘못된 이력 필터")
+      scope = [r for r in records if pc is None or r[1] == pc]
+      names = list(dict.fromkeys(r[2] for r in scope))
+      routines = list(dict.fromkeys(r[3] for r in scope))
+      records = [r for r in scope if (not name or r[2] == name) and (not routine or r[3] == routine)]
+      return {"records": records[:10000], "truncated": len(records) > 10000,
+              "names": names, "routines": routines}
     if action == "resolve":
       pc = self.pc(payload.get("pc"))
       failure_id, stamp = payload.get("id"), payload.get("stamp")
@@ -397,7 +416,7 @@ class WebServer:
     try:
       result = self.controller.dispatch(payload)
       # 상태 변동 여부를 기존 notify로 전달하고, 오류 없는 응답만 전송한다.
-      if payload.get("action") not in ("snapshot", "history", "diamonds", "images", "image"):
+      if payload.get("action") not in ("snapshot", "history", "report", "diamonds", "images", "image"):
         self.queue_state()
       return {"ok": True, "data": result}
     except (ValueError, TypeError) as exc:
@@ -407,6 +426,14 @@ class WebServer:
       return {"ok": False, "error": "요청 처리 실패. server.log를 확인해 주세요."}
 
   def observe(self, event, *args):
+    if event in ERROR_EVENTS:
+      # DB 조회가 실패해 상태 스냅샷을 만들 수 없어도 오류 자체는 독립적으로 전송한다.
+      error = {"id": secrets.token_hex(8), "event": event, "message": str(args[0]),
+               "time": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
+      self.controller.server_errors = (self.controller.server_errors + [error])[-10:]
+      for sid in tuple(self.clients):
+        self.sio.emit("server_error", error, to=sid)
+      return
     if self.controller.observe(event, *args):
       self.queue_state()
 

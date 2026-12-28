@@ -1,4 +1,5 @@
 import datetime
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
@@ -104,6 +105,57 @@ class WebServerTest(unittest.TestCase):
     self.assertEqual(self.call("history", day=datetime.date.today().isoformat())["records"][0][4], "MANUAL")
     with self.assertRaises(ValueError):
       self.call("delete_history", confirmed=False)
+
+  def test_report_latest_and_filtered_history(self):
+    today = datetime.date.today().isoformat()
+    for n, pc, name, routine, result in (
+        (1, "PC01", "A1", "우편", "ROUTINE_FAILED"),
+        (2, "PC01", "A1", "우편", "SUCCESS"),
+        (3, "PC01", "B1", "우편", "MANUAL"),
+        (4, "PC02", "A2", "혈맹", "SKIPPED"),
+        (5, "PC01", "A1", "status_check_button", "ROUTINE_FAILED")):
+      self.ws.history.add(pc, name, routine, result, "", f"{today} 10:00:0{n}")
+    report = self.call("report", day=today)["records"]
+    self.assertEqual([(r[1], r[2], r[3], r[4]) for r in report], [
+      ("PC02", "A2", "혈맹", "SKIPPED"), ("PC01", "B1", "우편", "MANUAL"),
+      ("PC01", "A1", "우편", "SUCCESS")])
+    filtered = self.call("history", day=today, pc="PC01", name="A1", routine="우편")
+    self.assertEqual([r[4] for r in filtered["records"]], ["SUCCESS", "ROUTINE_FAILED"])
+    self.assertCountEqual(filtered["names"], ["A1", "B1"])
+    with self.assertRaises(ValueError):
+      self.call("history", day=today, pc="PC99")
+    with self.assertRaises(ValueError):
+      self.call("report", day="2000-01-01")
+
+  def test_report_not_limited_by_detail_cap(self):
+    today = datetime.date.today().isoformat()
+    rows = [(n, "PC01", "A1", "우편", "SUCCESS", "", today+" 11:00:00")
+            for n in range(10002, 1, -1)]
+    rows.append((1, "PC02", "A2", "혈맹", "ROUTINE_FAILED", "", today+" 10:00:00"))
+    with patch.object(self.ws.history, "records", return_value=rows):
+      self.assertTrue(self.call("history", day=today)["truncated"])
+      report = self.call("report", day=today)["records"]
+      self.assertEqual([r[0] for r in report], [10002, 1])
+      self.assertEqual(self.call("history", day=today, pc="PC02")["records"][0][0], 1)
+
+  def test_server_errors_independent_of_snapshot(self):
+    self.web.connect("web", {}, {"token": self.web.key})
+    self.web.sio.emit = Mock()
+    self.ws.on_event = Mock()
+    with patch.object(self.ws.history, "record_result", side_effect=sqlite3.OperationalError("test")):
+      self.ws.execution_result("sid1", dict(button_name="우편", character_name="A1", result="ROUTINE_FAILED"))
+    self.ws.on_event.assert_any_call("history_error", "실행 이력 저장 실패 (로그 확인)")
+    event, data = self.web.sio.emit.call_args.args
+    self.assertEqual(event, "server_error")
+    self.assertEqual(data["event"], "history_error")
+    self.assertEqual(self.web.sio.emit.call_args.kwargs["to"], "web")
+    self.assertEqual(self.call("snapshot")["serverErrors"], [data])
+    for kind in ("diamond_error", "request_failed", "save_failed", "delete_failed"):
+      self.ws.notify(kind, "테스트 오류")
+      self.assertEqual(self.web.sio.emit.call_args.args[1]["event"], kind)
+    for n in range(12):
+      self.ws.notify("history_error", str(n))
+    self.assertEqual(len(self.call("snapshot")["serverErrors"]), 10)
 
   def test_diamonds_schedule_image(self):
     self.ws.get_diamond("sid1", [123, "A1"])
