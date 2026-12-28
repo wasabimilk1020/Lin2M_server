@@ -4,7 +4,6 @@ from PyQt5.QtWidgets import (
   QVBoxLayout, QWidget
 )
 
-import utils
 from diamond_status import DiamondStatus
 from execution_history import ExecutionHistory
 from mobile_input import MobileLongPress
@@ -29,7 +28,6 @@ class MainWindow(QMainWindow):
     self.schedule_layout = QHBoxLayout(self.schedule_page)
     self.schedule_table = ScheduleTable()
     self.schedule_set_btn = QPushButton("스케줄 설정")
-    self.schedule_set_btn.setStyleSheet(utils.toggle_button_style(False))
     self.schedule_layout.addWidget(self.schedule_table, 1)
     self.schedule_layout.addWidget(self.schedule_set_btn)
     self.diamond_status = DiamondStatus(self.tab.tab_contents.keys())
