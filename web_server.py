@@ -382,9 +382,10 @@ class WebController:
 
 
 class WebServer:
-  def __init__(self, server, port=WEB_PORT, dist=None, token_path=None):
+  def __init__(self, server, port=WEB_PORT, dist=None, token_path=None, host=WEB_HOST):
     self.server = server
     self.port = port
+    self.host = host
     self.token_path = Path(token_path) if token_path else Path.home() / ".lin2m-web.token"
     self.key = access_key(self.token_path)
     self.controller = WebController(server)
@@ -451,7 +452,7 @@ class WebServer:
       logging.exception("웹 상태 갱신 실패")
 
   def start(self):
-    sock = socket.create_server((WEB_HOST, self.port))
+    sock = socket.create_server((self.host, self.port))
     try:
       sock.setblocking(False)
       self.listener = pywsgi.WSGIServer(sock, WSGIApp(self.sio, self.frontend), log=None)
