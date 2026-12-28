@@ -38,7 +38,7 @@ class WebSocketServer:
     self.groups_by_pc = {}
     self.bundles_by_pc = {}
     self.selected_by_pc = {}
-    self.running = {pc: set() for pc in buttons_by_pc}
+    self.running = {pc: {} for pc in buttons_by_pc}  # 전송 순서를 유지하는 루틴 목록
     for pc_id, groups in buttons_by_pc.items():
       self.set_buttons(pc_id, groups)
 
@@ -104,7 +104,7 @@ class WebSocketServer:
       "online": list(self.pcList),
       "accounts": self.characters_by_pc,
       "selected": self.selected_by_pc,
-      "running": {pc: sorted(names) for pc, names in self.running.items()},
+      "running": {pc: list(names) for pc, names in self.running.items()},
       "times": self.scheduler.times,
       "status": self.scheduler.status,
       "intervals": self.scheduler.intervals.copy(),
@@ -220,7 +220,7 @@ class WebSocketServer:
   def send_command(self, computer_id, btn_name, source="button"):
     bundle = self.bundles_by_pc.get(computer_id, {}).get(btn_name)
     if bundle is not None:
-      if self.running.get(computer_id, set()).intersection(bundle):
+      if any(command in self.running.get(computer_id, {}) for command in bundle):
         utils.logging.info("묶음 전송 생략 pc=%s button=%s reason=RUNNING", computer_id, btn_name)
         return False
       sid = self.pcList.get(computer_id)
@@ -275,7 +275,7 @@ class WebSocketServer:
     callback = (lambda *_: acknowledged.set()) if acknowledged is not None else None
     sent = self._emit_to_client(computer_id, event, data, source, btn_name, callback)
     if sent and event == "button_schedule":
-      self.running[computer_id].add(btn_name)
+      self.running[computer_id][btn_name] = None
       self.notify("command_sent", btn_name, computer_id)
     if sent and acknowledged is not None and not acknowledged.wait(timeout=3):
       utils.logging.warning("큐 등록 응답 시간 초과 pc=%s button=%s", computer_id, btn_name)
@@ -364,7 +364,7 @@ class WebSocketServer:
     computer_id = self.sid_to_pc.get(sid)
     if computer_id is None:
       return
-    self.running[computer_id].discard(btn_name)
+    self.running[computer_id].pop(btn_name, None)
     self.notify("task_finished", btn_name, computer_id)
 
   def captured_image(self, sid, data):

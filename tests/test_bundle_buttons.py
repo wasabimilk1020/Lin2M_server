@@ -116,7 +116,7 @@ class BundleTest(unittest.TestCase):
     self.assertEqual(button.text(), "일괄 정리 (3)")
     self.assertFalse(button.isEnabled())
     self.assertNotIn("일괄 정리", self.ws.buttons_by_pc["PC01"])
-    self.assertEqual(self.ws.running["PC01"], {"우편", "스킬북분해", "아이템분해"})
+    self.assertEqual(list(self.ws.running["PC01"]), ["우편", "스킬북분해", "아이템분해"])
     self.assertFalse(self.ws.send_command("PC01", "일괄 정리"))
     self.assertEqual(len(self.sent), 3)
 
@@ -162,7 +162,7 @@ class BundleTest(unittest.TestCase):
       with self.assertLogs(level="WARNING"):
         self.assertFalse(self.ws.send_command("PC01", "일괄 정리"))
     self.emit.assert_called_once()
-    self.assertEqual(self.ws.running["PC01"], {"우편"})
+    self.assertEqual(list(self.ws.running["PC01"]), ["우편"])
 
   def test_context_menu_uses_each_pcs_configuration(self):
     second = self.tabs["PC02"]

@@ -74,7 +74,32 @@ class WebServerTest(unittest.TestCase):
     self.assertEqual(self.call("run", pc="PC01", name="모닝"), {"PC01": "실행 중"})
     self.ws.task_finished("sid1", "우편")
     self.assertEqual(self.call("run", pc="PC01", name="모닝"), {"PC01": "전송 완료"})
-    self.assertEqual(self.ws.running["PC01"], {"우편", "혈맹"})
+    self.assertEqual(list(self.ws.running["PC01"]), ["우편", "혈맹"])
+
+  def test_running_snapshot_preserves_dispatch_order(self):
+    dungeon = "격전의섬60레벨"
+    status = "status_check_button"
+    ws = self.ws
+    self.assertEqual(self.call("run", pc="PC01", name=dungeon), {"PC01": "전송 완료"})
+    self.assertTrue(ws.send_command("PC01", status, "status_check"))
+    self.assertEqual(self.call("run", pc="PC01", name="우편"), {"PC01": "전송 완료"})
+    self.assertTrue(ws.send_command("PC02", status, "status_check"))
+    expected = [dungeon, status, "우편"]
+    self.assertEqual(ws.gui_snapshot()["running"]["PC01"], expected)
+    self.assertEqual(self.call("snapshot")["pcs"][0]["running"], expected)
+    self.assertEqual(self.call("snapshot")["pcs"][1]["running"], [status])
+
+    self.assertEqual(self.call("run", pc="PC01", name=dungeon), {"PC01": "실행 중"})
+    self.assertTrue(ws.send_command("PC01", status, "status_check"))
+    self.assertEqual(self.call("snapshot")["pcs"][0]["running"], expected)
+    ws.task_finished("sid1", dungeon)
+    ws.task_finished("sid1", "존재하지 않는 루틴")
+    self.assertEqual(self.call("snapshot")["pcs"][0]["running"], [status, "우편"])
+    self.assertEqual(self.call("run", pc="PC01", name=dungeon), {"PC01": "전송 완료"})
+    self.assertEqual(self.call("snapshot")["pcs"][0]["running"], [status, "우편", dungeon])
+    ws.disconnect("sid1")
+    self.assertEqual(self.call("snapshot")["pcs"][0]["running"], [])
+    self.assertEqual(self.call("snapshot")["pcs"][1]["running"], [status])
 
   def test_shared_rare_and_status(self):
     self.ws.on_event = Mock()
