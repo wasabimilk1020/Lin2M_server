@@ -28,7 +28,8 @@ class WebServerTest(unittest.TestCase):
     config = dict(x=1, y=2, xRange=3, yRange=4, charging=1)
     groups = {
       pc: {"루틴": {"우편": dict(config, x=x), "혈맹": config},
-           "세팅": {"희귀분해ON": config, "희귀분해OFF": dict(config, charging=0)},
+           "세팅": {"희귀분해ON": config, "희귀분해OFF": dict(config, charging=0),
+                    "스킬분해ON": dict(config, charging=x // 10), "스킬분해OFF": dict(config, charging=0)},
            "묶음": {"모닝": {"commands": ["우편", "혈맹"]}},
            "던전": {f"격전의섬{level}레벨": dict(config, subgroup="격전의섬", display_name=f"{level}레벨")
                      for level in (60, 70)}}
@@ -117,6 +118,56 @@ class WebServerTest(unittest.TestCase):
     self.assertTrue(snap["alerts"])
     self.assertEqual(snap["pcs"][0]["interval"], 12)
     self.assertIsNotNone(snap["pcs"][0]["status"])
+
+  def test_skill_conditions_independent_save_snapshot_and_dispatch(self):
+    self.assertEqual([pc["skillMask"] for pc in self.call("snapshot")["pcs"]], [1, 2])
+    self.assertEqual(self.call("rare", pc="PC01", mask=5), {"PC01": "저장 완료"})
+    self.emit.reset_mock()
+    self.assertEqual(self.call("skill", pc="PC01", mask=6), {"PC01": "저장 완료"})
+    self.emit.assert_not_called()
+    self.assertEqual([(pc["rareMask"], pc["skillMask"]) for pc in self.call("snapshot")["pcs"]],
+                     [(5, 6), (1, 2)])
+    self.assertEqual(self.call("skill", pc="PC01", mask=7, all=True),
+                     {"PC01": "저장 완료", "PC02": "저장 완료"})
+    for pc, rare in (("PC01", 5), ("PC02", 1)):
+      saved = utils.load_button_json(self.buttons / f"{pc}_btn.json")["세팅"]
+      self.assertEqual(saved[utils.SKILL_ON]["charging"], 7)
+      self.assertEqual(saved[utils.SKILL_OFF]["charging"], 0)
+      self.assertEqual(saved[utils.RARE_ON]["charging"], rare)
+      rows = next(g["rows"] for g in self.call("button_config", pc=pc)["groups"] if g["name"] == "세팅")
+      self.assertEqual(next(r["config"]["charging"] for r in rows if r["name"] == utils.SKILL_ON), 7)
+    self.assertEqual(self.call("run", pc="PC01", name=utils.SKILL_ON), {"PC01": "전송 완료"})
+    self.assertEqual(self.emit.call_args.args[1][utils.SKILL_ON], [1, 2, 3, 4, 7])
+    self.ws.task_finished("sid1", utils.SKILL_ON)
+    self.assertEqual(self.call("run", pc="PC01", name=utils.SKILL_OFF), {"PC01": "전송 완료"})
+    self.assertEqual(self.emit.call_args.args[1][utils.SKILL_OFF], [1, 2, 3, 4, 0])
+    self.assertEqual(self.call("snapshot")["pcs"][0]["skillMask"], 7)
+
+  def test_skill_condition_validation_and_json_editor(self):
+    path = self.buttons / "PC01_btn.json"
+    original = path.read_bytes()
+    for bad in (0, -1, 8, True, "3", 1.5, None):
+      with self.assertRaisesRegex(ValueError, "스킬분해ON"):
+        self.call("skill", pc="PC01", mask=bad)
+    self.assertEqual(path.read_bytes(), original)
+    data = self.call("button_config", pc="PC01")
+    settings = next(g["rows"] for g in data["groups"] if g["name"] == "세팅")
+    on = next(r["config"] for r in settings if r["name"] == utils.SKILL_ON)
+    off = next(r["config"] for r in settings if r["name"] == utils.SKILL_OFF)
+    on["charging"] = 0
+    with self.assertRaisesRegex(ValueError, "스킬분해ON"):
+      self.call("save_button_config", pc="PC01", **data)
+    self.assertEqual(path.read_bytes(), original)
+    on["charging"], off["charging"] = 3, 7
+    self.assertEqual(self.call("save_button_config", pc="PC01", **data), {"PC01": "저장 완료"})
+    self.assertEqual(self.call("snapshot")["pcs"][0]["skillMask"], 3)
+    self.assertEqual(self.ws.buttons_by_pc["PC01"][utils.SKILL_OFF]["charging"], 0)
+    self.assertEqual(utils.load_button_json(path), self.ws.groups_by_pc["PC01"])
+    # 이전 JSON의 0은 희귀분해와 동일하게 로드 시 기본 조건 1로 변환한다.
+    legacy = utils.normalize_button_data({"세팅": {utils.SKILL_ON: {"charging": 0},
+                                                    utils.SKILL_OFF: {"charging": 7}}})
+    self.assertEqual(legacy["세팅"][utils.SKILL_ON]["charging"], 1)
+    self.assertEqual(legacy["세팅"][utils.SKILL_OFF]["charging"], 0)
 
   def test_history_reset_and_manual(self):
     self.ws.execution_result("sid1", dict(button_name="우편", character_name="A1", result="ROUTINE_FAILED", message="실패"))

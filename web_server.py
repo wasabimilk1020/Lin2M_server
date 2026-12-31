@@ -147,6 +147,7 @@ class WebController:
         "characters": list(accounts), "accountKnown": pc in raw["accounts"], "selected": list(raw["selected"].get(pc, ())),
         "running": raw["running"].get(pc, []), "logs": self.logs.get(pc, {}),
         "groups": groups, "rareMask": raw["rare_masks"].get(pc),
+        "skillMask": server.buttons_by_pc[pc].get(utils.SKILL_ON, {}).get("charging"),
         "interval": raw["intervals"].get(pc, STATUS_MINUTES),
         "status": raw["status"].get(pc),
       })
@@ -213,23 +214,29 @@ class WebController:
     return results
 
   def save_rare(self, pc, mask):
+    self.save_condition(pc, mask, utils.RARE_ON)
+
+  def save_condition(self, pc, mask, button):
     server = self.server
     path = self.button_dir / f"{pc}_btn.json"
     saved = utils.load_button_json(path)
-    group = next((g for g in utils.COMMAND_GROUPS if utils.RARE_ON in saved.get(g, {})), None)
+    group = next((g for g in utils.COMMAND_GROUPS if button in saved.get(g, {})), None)
     current = server.groups_by_pc[pc]
-    if group is None or utils.RARE_ON not in current.get(group, {}):
-      raise ValueError("희귀분해ON 버튼을 찾을 수 없습니다.")
-    saved[group][utils.RARE_ON]["charging"] = mask
+    if group is None or button not in current.get(group, {}):
+      raise ValueError(f"{button} 버튼을 찾을 수 없습니다.")
+    saved[group][button]["charging"] = mask
     temp = path.with_suffix(".web.tmp")
     try:
       utils.write_json(temp, saved)
       temp.replace(path)
     finally:
       temp.unlink(missing_ok=True)
-    current[group][utils.RARE_ON]["charging"] = mask
+    current[group][button]["charging"] = mask
     server.set_buttons(pc, current)
-    server.notify("rare_conditions", pc, mask)
+    if button == utils.RARE_ON:
+      server.notify("rare_conditions", pc, mask)
+    else:
+      server.notify("buttons_changed", pc, current)
 
   @staticmethod
   def button_version(groups):
@@ -280,9 +287,9 @@ class WebController:
           if type(value) is not int:
             raise ValueError(f"{button}: {key} 값은 정수여야 합니다.")
           values[key] = value
-        if button == utils.RARE_ON:
-          utils.rare_condition_mask(values["charging"])
-        elif button == utils.RARE_OFF:
+        if button in (utils.RARE_ON, utils.SKILL_ON):
+          utils.condition_mask(values["charging"], button)
+        elif button in (utils.RARE_OFF, utils.SKILL_OFF):
           values["charging"] = 0
         for key in ("subgroup", "display_name"):
           value = config.get(key, "")
@@ -467,15 +474,19 @@ class WebController:
       s.diamonds.set_game_server(pc, name, value.strip())
       s.notify("diamond_changed")
       return None
-    if action == "rare":
-      mask = utils.rare_condition_mask(payload.get("mask"))
+    if action in ("rare", "skill"):
+      button = utils.RARE_ON if action == "rare" else utils.SKILL_ON
+      mask = utils.condition_mask(payload.get("mask"), button)
       results = {}
       for pc in self.targets(payload):
         try:
-          self.save_rare(pc, mask)
+          if action == "rare":
+            self.save_rare(pc, mask)
+          else:
+            self.save_condition(pc, mask, button)
           results[pc] = "저장 완료"
         except (OSError, ValueError) as exc:
-          logging.warning("희귀분해 조건 저장 실패: %s %s", pc, exc)
+          logging.warning("%s 조건 저장 실패: %s %s", button, pc, exc)
           results[pc] = "저장 실패"
       return results
     if action == "images":
