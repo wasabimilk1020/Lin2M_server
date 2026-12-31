@@ -1,0 +1,685 @@
+2026-12-28 10:32:55,156 [INFO] 서버 시작: 192.168.50.29:5000
+2026-12-28 10:32:56,890 [INFO] connect 성공: PC08 (sid=2ioFVdzreJ9BzOuJAAAB)
+2026-12-28 10:32:56,890 [INFO] 전송 완료 pc=PC08 source=connect event=reqAccount button=-
+2026-12-28 10:32:56,989 [INFO] connect 성공: PC02 (sid=e7rGJCCZIEb_dd6IAAAD)
+2026-12-28 10:32:56,989 [INFO] 전송 완료 pc=PC02 source=connect event=reqAccount button=-
+2026-12-28 10:32:57,360 [INFO] connect 성공: PC05 (sid=ME8E8zXuZzuuH8gmAAAG)
+2026-12-28 10:32:57,360 [INFO] 전송 완료 pc=PC05 source=connect event=reqAccount button=-
+2026-12-28 10:32:57,411 [INFO] connect 성공: PC03 (sid=dS2pCAAdzrYQRd6PAAAH)
+2026-12-28 10:32:57,411 [INFO] 전송 완료 pc=PC03 source=connect event=reqAccount button=-
+2026-12-28 10:32:57,675 [INFO] connect 성공: PC04 (sid=ubdDl2p5xbc54z4rAAAJ)
+2026-12-28 10:32:57,675 [INFO] 전송 완료 pc=PC04 source=connect event=reqAccount button=-
+2026-12-28 10:32:57,863 [INFO] connect 성공: PC07 (sid=y5aYj-byZeyQVsC3AAAL)
+2026-12-28 10:32:57,863 [INFO] 전송 완료 pc=PC07 source=connect event=reqAccount button=-
+2026-12-28 10:32:58,305 [INFO] connect 성공: PC06 (sid=ZI6-FkKWkwsPgq5AAAAN)
+2026-12-28 10:32:58,305 [INFO] 전송 완료 pc=PC06 source=connect event=reqAccount button=-
+2026-12-28 10:32:58,475 [INFO] connect 성공: PC01 (sid=lyWdU9w6fcirNAK0AAAP)
+2026-12-28 10:32:58,475 [INFO] 전송 완료 pc=PC01 source=connect event=reqAccount button=-
+2026-12-28 10:33:03,076 [INFO] GUI 연결
+2026-12-28 10:33:16,777 [INFO] 전송 완료 pc=PC01 source=set_account event=reqAccount button=-
+2026-12-28 10:33:16,777 [INFO] 전송 완료 pc=PC02 source=set_account event=reqAccount button=-
+2026-12-28 10:33:16,777 [INFO] 전송 완료 pc=PC03 source=set_account event=reqAccount button=-
+2026-12-28 10:33:16,777 [INFO] 전송 완료 pc=PC04 source=set_account event=reqAccount button=-
+2026-12-28 10:33:16,777 [INFO] 전송 완료 pc=PC05 source=set_account event=reqAccount button=-
+2026-12-28 10:33:16,777 [INFO] 전송 완료 pc=PC06 source=set_account event=reqAccount button=-
+2026-12-28 10:33:16,777 [INFO] 전송 완료 pc=PC07 source=set_account event=reqAccount button=-
+2026-12-28 10:33:16,777 [INFO] 전송 완료 pc=PC08 source=set_account event=reqAccount button=-
+2026-12-28 10:47:47,135 [INFO] GUI 통신 종료: [WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다
+2026-12-28 10:47:47,135 [INFO] GUI 연결 해제
+2026-12-28 10:47:56,535 [INFO] 서버 시작: 192.168.50.29:5000
+2026-12-28 10:47:56,631 [INFO] connect 성공: PC07 (sid=95KgeIJp6KWUVZJDAAAC)
+2026-12-28 10:47:56,631 [INFO] 전송 완료 pc=PC07 source=connect event=reqAccount button=-
+2026-12-28 10:47:56,655 [INFO] connect 성공: PC01 (sid=X1EU0f4DtaAZyrdmAAAD)
+2026-12-28 10:47:56,655 [INFO] 전송 완료 pc=PC01 source=connect event=reqAccount button=-
+2026-12-28 10:47:57,040 [INFO] connect 성공: PC05 (sid=dlpVwcTgqfLubdBTAAAF)
+2026-12-28 10:47:57,040 [INFO] 전송 완료 pc=PC05 source=connect event=reqAccount button=-
+2026-12-28 10:47:57,140 [INFO] connect 성공: PC08 (sid=uN2BR4-OIo5MdlfXAAAH)
+2026-12-28 10:47:57,140 [INFO] 전송 완료 pc=PC08 source=connect event=reqAccount button=-
+2026-12-28 10:47:58,158 [INFO] connect 성공: PC02 (sid=hEwE3zBhFdpeP7ZRAAAJ)
+2026-12-28 10:47:58,158 [INFO] 전송 완료 pc=PC02 source=connect event=reqAccount button=-
+2026-12-28 10:47:58,234 [INFO] connect 성공: PC06 (sid=RtF8nk4fl0T7mzZ5AAAL)
+2026-12-28 10:47:58,234 [INFO] 전송 완료 pc=PC06 source=connect event=reqAccount button=-
+2026-12-28 10:47:58,422 [INFO] connect 성공: PC04 (sid=JP7hbSyZMYiu1k4rAAAN)
+2026-12-28 10:47:58,422 [INFO] 전송 완료 pc=PC04 source=connect event=reqAccount button=-
+2026-12-28 10:47:58,564 [INFO] connect 성공: PC03 (sid=ncBQFzKXGyHx3Hr7AAAP)
+2026-12-28 10:47:58,565 [INFO] 전송 완료 pc=PC03 source=connect event=reqAccount button=-
+2026-12-28 10:48:01,550 [INFO] GUI 연결
+2026-12-28 11:03:51,191 [INFO] 전송 완료 pc=PC03 source=web event=button_schedule button=오만1층
+2026-12-28 11:31:34,558 [INFO] 전송 완료 pc=PC01 source=status_check event=button_schedule button=status_check_button
+2026-12-28 11:31:34,558 [INFO] 전송 완료 pc=PC02 source=status_check event=button_schedule button=status_check_button
+2026-12-28 11:31:34,558 [INFO] 전송 완료 pc=PC03 source=status_check event=button_schedule button=status_check_button
+2026-12-28 11:31:34,558 [INFO] 전송 완료 pc=PC04 source=status_check event=button_schedule button=status_check_button
+2026-12-28 11:31:34,558 [INFO] 전송 완료 pc=PC05 source=status_check event=button_schedule button=status_check_button
+2026-12-28 11:31:34,558 [INFO] 전송 완료 pc=PC06 source=status_check event=button_schedule button=status_check_button
+2026-12-28 11:31:34,559 [INFO] 전송 완료 pc=PC07 source=status_check event=button_schedule button=status_check_button
+2026-12-28 11:31:34,559 [INFO] 전송 완료 pc=PC08 source=status_check event=button_schedule button=status_check_button
+2026-12-28 11:34:53,036 [INFO] 전송 완료 pc=PC03 source=web event=button_schedule button=오만1층
+2026-12-28 12:01:35,465 [INFO] 전송 완료 pc=PC01 source=status_check event=button_schedule button=status_check_button
+2026-12-28 12:01:35,465 [INFO] 전송 완료 pc=PC02 source=status_check event=button_schedule button=status_check_button
+2026-12-28 12:01:35,465 [INFO] 전송 완료 pc=PC03 source=status_check event=button_schedule button=status_check_button
+2026-12-28 12:01:35,465 [INFO] 전송 완료 pc=PC04 source=status_check event=button_schedule button=status_check_button
+2026-12-28 12:01:35,466 [INFO] 전송 완료 pc=PC05 source=status_check event=button_schedule button=status_check_button
+2026-12-28 12:01:35,466 [INFO] 전송 완료 pc=PC06 source=status_check event=button_schedule button=status_check_button
+2026-12-28 12:01:35,466 [INFO] 전송 완료 pc=PC07 source=status_check event=button_schedule button=status_check_button
+2026-12-28 12:01:35,466 [INFO] 전송 완료 pc=PC08 source=status_check event=button_schedule button=status_check_button
+2026-12-28 12:24:12,259 [INFO] 연결 해제 pc=PC01 reason=transport close
+2026-12-28 12:31:35,585 [INFO] 전송 생략 pc=PC01 source=status_check button=아이템분해 reason=NO_ACCOUNT
+2026-12-28 12:31:35,585 [INFO] 전송 완료 pc=PC02 source=status_check event=button_schedule button=아이템분해
+2026-12-28 12:31:35,585 [INFO] 전송 완료 pc=PC03 source=status_check event=button_schedule button=아이템분해
+2026-12-28 12:31:35,585 [INFO] 전송 완료 pc=PC04 source=status_check event=button_schedule button=아이템분해
+2026-12-28 12:31:35,585 [INFO] 전송 완료 pc=PC05 source=status_check event=button_schedule button=아이템분해
+2026-12-28 12:31:35,586 [INFO] 전송 완료 pc=PC06 source=status_check event=button_schedule button=아이템분해
+2026-12-28 12:31:35,586 [INFO] 전송 완료 pc=PC07 source=status_check event=button_schedule button=아이템분해
+2026-12-28 12:31:35,586 [INFO] 전송 완료 pc=PC08 source=status_check event=button_schedule button=아이템분해
+2026-12-28 13:01:36,030 [WARNING] 전송 생략 pc=PC01 source=status_check event=button_schedule button=status_check_button reason=OFFLINE
+2026-12-28 13:01:36,030 [INFO] 전송 완료 pc=PC02 source=status_check event=button_schedule button=status_check_button
+2026-12-28 13:01:36,030 [INFO] 전송 완료 pc=PC03 source=status_check event=button_schedule button=status_check_button
+2026-12-28 13:01:36,030 [INFO] 전송 완료 pc=PC04 source=status_check event=button_schedule button=status_check_button
+2026-12-28 13:01:36,030 [INFO] 전송 완료 pc=PC05 source=status_check event=button_schedule button=status_check_button
+2026-12-28 13:01:36,030 [INFO] 전송 완료 pc=PC06 source=status_check event=button_schedule button=status_check_button
+2026-12-28 13:01:36,031 [INFO] 전송 완료 pc=PC07 source=status_check event=button_schedule button=status_check_button
+2026-12-28 13:01:36,031 [INFO] 전송 완료 pc=PC08 source=status_check event=button_schedule button=status_check_button
+2026-12-28 13:07:24,490 [INFO] 전송 완료 pc=PC02 source=all_pcs event=update_code button=CODE
+2026-12-28 13:07:24,490 [INFO] 전송 완료 pc=PC03 source=all_pcs event=update_code button=CODE
+2026-12-28 13:07:24,490 [INFO] 전송 완료 pc=PC04 source=all_pcs event=update_code button=CODE
+2026-12-28 13:07:24,490 [INFO] 전송 완료 pc=PC05 source=all_pcs event=update_code button=CODE
+2026-12-28 13:07:24,490 [INFO] 전송 완료 pc=PC06 source=all_pcs event=update_code button=CODE
+2026-12-28 13:07:24,490 [INFO] 전송 완료 pc=PC07 source=all_pcs event=update_code button=CODE
+2026-12-28 13:07:24,490 [INFO] 전송 완료 pc=PC08 source=all_pcs event=update_code button=CODE
+2026-12-28 13:07:24,641 [INFO] 연결 해제 pc=PC05 reason=transport close
+2026-12-28 13:07:24,674 [INFO] 연결 해제 pc=PC02 reason=transport close
+2026-12-28 13:07:24,683 [INFO] 연결 해제 pc=PC08 reason=transport close
+2026-12-28 13:07:24,744 [INFO] 연결 해제 pc=PC07 reason=transport close
+2026-12-28 13:07:24,788 [INFO] 연결 해제 pc=PC06 reason=transport close
+2026-12-28 13:07:24,862 [INFO] 연결 해제 pc=PC04 reason=transport close
+2026-12-28 13:07:24,954 [INFO] 연결 해제 pc=PC03 reason=transport close
+2026-12-28 13:07:30,120 [INFO] connect 성공: PC01 (sid=dwHnlA2XZJe0OyTtAAAR)
+2026-12-28 13:07:30,120 [INFO] 전송 완료 pc=PC01 source=connect event=reqAccount button=-
+2026-12-28 13:07:57,194 [INFO] connect 성공: PC02 (sid=3QT8vXxDGCBbQcqbAAAT)
+2026-12-28 13:07:57,194 [INFO] 전송 완료 pc=PC02 source=connect event=reqAccount button=-
+2026-12-28 13:08:02,438 [INFO] connect 성공: PC05 (sid=VYe0dghcaOjuC8XUAAAV)
+2026-12-28 13:08:02,439 [INFO] 전송 완료 pc=PC05 source=connect event=reqAccount button=-
+2026-12-28 13:08:05,549 [INFO] connect 성공: PC03 (sid=6pmSHsG9wDtC-aJOAAAX)
+2026-12-28 13:08:05,549 [INFO] 전송 완료 pc=PC03 source=connect event=reqAccount button=-
+2026-12-28 13:08:07,780 [INFO] connect 성공: PC08 (sid=DycYpjwVV_lUMC_lAAAZ)
+2026-12-28 13:08:07,780 [INFO] 전송 완료 pc=PC08 source=connect event=reqAccount button=-
+2026-12-28 13:08:09,117 [INFO] connect 성공: PC06 (sid=VJPvt87mFEkzNoVwAAAb)
+2026-12-28 13:08:09,118 [INFO] 전송 완료 pc=PC06 source=connect event=reqAccount button=-
+2026-12-28 13:08:14,051 [INFO] connect 성공: PC07 (sid=-dp7Uwb6f_vz0YSUAAAd)
+2026-12-28 13:08:14,051 [INFO] 전송 완료 pc=PC07 source=connect event=reqAccount button=-
+2026-12-28 13:08:22,437 [INFO] connect 성공: PC04 (sid=RyLfQQxiUbzPtNd8AAAf)
+2026-12-28 13:08:22,437 [INFO] 전송 완료 pc=PC04 source=connect event=reqAccount button=-
+2026-12-28 13:15:15,000 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 13:15:15,015 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 13:15:15,019 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 13:15:15,024 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 13:15:15,029 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 13:15:15,033 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 13:15:15,037 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 13:15:15,041 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 13:15:15,045 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 13:15:15,053 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 13:15:15,060 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 13:15:15,067 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 13:15:15,072 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 13:15:15,077 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 13:15:15,093 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 13:15:15,098 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 13:24:19,866 [INFO] 전송 완료 pc=PC03 source=web event=button_schedule button=격전의섬60레벨
+2026-12-28 13:30:18,498 [INFO] 전송 완료 pc=PC01 source=web event=button_schedule button=격전의섬60레벨
+2026-12-28 13:30:21,245 [INFO] 전송 완료 pc=PC02 source=web event=button_schedule button=격전의섬60레벨
+2026-12-28 13:30:24,838 [INFO] 전송 완료 pc=PC04 source=web event=button_schedule button=격전의섬60레벨
+2026-12-28 13:30:27,213 [INFO] 전송 완료 pc=PC05 source=web event=button_schedule button=격전의섬60레벨
+2026-12-28 13:30:30,679 [INFO] 전송 완료 pc=PC06 source=web event=button_schedule button=격전의섬60레벨
+2026-12-28 13:30:33,414 [INFO] 전송 완료 pc=PC07 source=web event=button_schedule button=격전의섬60레벨
+2026-12-28 13:30:35,590 [INFO] 전송 완료 pc=PC08 source=web event=button_schedule button=격전의섬60레벨
+2026-12-28 13:31:36,986 [INFO] 전송 완료 pc=PC01 source=status_check event=button_schedule button=status_check_button
+2026-12-28 13:31:36,986 [INFO] 전송 완료 pc=PC02 source=status_check event=button_schedule button=status_check_button
+2026-12-28 13:31:36,986 [INFO] 전송 완료 pc=PC03 source=status_check event=button_schedule button=status_check_button
+2026-12-28 13:31:36,986 [INFO] 전송 완료 pc=PC04 source=status_check event=button_schedule button=status_check_button
+2026-12-28 13:31:36,986 [INFO] 전송 완료 pc=PC05 source=status_check event=button_schedule button=status_check_button
+2026-12-28 13:31:36,987 [INFO] 전송 완료 pc=PC06 source=status_check event=button_schedule button=status_check_button
+2026-12-28 13:31:36,987 [INFO] 전송 완료 pc=PC07 source=status_check event=button_schedule button=status_check_button
+2026-12-28 13:31:36,987 [INFO] 전송 완료 pc=PC08 source=status_check event=button_schedule button=status_check_button
+2026-12-28 13:35:10,445 [INFO] GUI 통신 종료: [WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다
+2026-12-28 13:35:10,445 [INFO] GUI 연결 해제
+2026-12-28 13:35:22,609 [INFO] 서버 시작: 192.168.50.29:5000
+2026-12-28 13:35:26,949 [INFO] connect 성공: PC07 (sid=lNHYDZj8dmTinQdSAAAB)
+2026-12-28 13:35:26,949 [INFO] 전송 완료 pc=PC07 source=connect event=reqAccount button=-
+2026-12-28 13:35:28,071 [INFO] connect 성공: PC03 (sid=WHB2Byf1gkh02zqPAAAF)
+2026-12-28 13:35:28,071 [INFO] 전송 완료 pc=PC03 source=connect event=reqAccount button=-
+2026-12-28 13:35:28,091 [INFO] connect 성공: PC06 (sid=RlWlfBY6sk6R3TSkAAAG)
+2026-12-28 13:35:28,091 [INFO] 전송 완료 pc=PC06 source=connect event=reqAccount button=-
+2026-12-28 13:35:28,103 [INFO] connect 성공: PC04 (sid=B6Z2Bi49PTsCwUnaAAAH)
+2026-12-28 13:35:28,103 [INFO] 전송 완료 pc=PC04 source=connect event=reqAccount button=-
+2026-12-28 13:35:28,230 [INFO] connect 성공: PC02 (sid=BPDy-Sfl4NSRt7ypAAAK)
+2026-12-28 13:35:28,230 [INFO] 전송 완료 pc=PC02 source=connect event=reqAccount button=-
+2026-12-28 13:35:28,234 [INFO] connect 성공: PC05 (sid=rd5cx--kzMJjbMPSAAAL)
+2026-12-28 13:35:28,234 [INFO] 전송 완료 pc=PC05 source=connect event=reqAccount button=-
+2026-12-28 13:35:28,361 [INFO] connect 성공: PC01 (sid=adDQ5DvAMnnVDQstAAAO)
+2026-12-28 13:35:28,361 [INFO] 전송 완료 pc=PC01 source=connect event=reqAccount button=-
+2026-12-28 13:35:28,436 [INFO] connect 성공: PC08 (sid=Qzogzz4xlbuurR7-AAAP)
+2026-12-28 13:35:28,436 [INFO] 전송 완료 pc=PC08 source=connect event=reqAccount button=-
+2026-12-28 13:35:31,161 [INFO] GUI 연결
+2026-12-28 13:35:44,137 [INFO] 전송 완료 pc=PC01 source=set_account event=reqAccount button=-
+2026-12-28 13:35:44,137 [INFO] 전송 완료 pc=PC02 source=set_account event=reqAccount button=-
+2026-12-28 13:35:44,137 [INFO] 전송 완료 pc=PC03 source=set_account event=reqAccount button=-
+2026-12-28 13:35:44,137 [INFO] 전송 완료 pc=PC04 source=set_account event=reqAccount button=-
+2026-12-28 13:35:44,137 [INFO] 전송 완료 pc=PC05 source=set_account event=reqAccount button=-
+2026-12-28 13:35:44,137 [INFO] 전송 완료 pc=PC06 source=set_account event=reqAccount button=-
+2026-12-28 13:35:44,138 [INFO] 전송 완료 pc=PC07 source=set_account event=reqAccount button=-
+2026-12-28 13:35:44,138 [INFO] 전송 완료 pc=PC08 source=set_account event=reqAccount button=-
+2026-12-28 14:05:51,001 [INFO] 전송 완료 pc=PC01 source=status_check event=button_schedule button=status_check_button
+2026-12-28 14:05:51,001 [INFO] 전송 완료 pc=PC02 source=status_check event=button_schedule button=status_check_button
+2026-12-28 14:05:51,001 [INFO] 전송 완료 pc=PC03 source=status_check event=button_schedule button=status_check_button
+2026-12-28 14:05:51,001 [INFO] 전송 완료 pc=PC04 source=status_check event=button_schedule button=status_check_button
+2026-12-28 14:05:51,002 [INFO] 전송 완료 pc=PC05 source=status_check event=button_schedule button=status_check_button
+2026-12-28 14:05:51,002 [INFO] 전송 완료 pc=PC06 source=status_check event=button_schedule button=status_check_button
+2026-12-28 14:05:51,002 [INFO] 전송 완료 pc=PC07 source=status_check event=button_schedule button=status_check_button
+2026-12-28 14:05:51,002 [INFO] 전송 완료 pc=PC08 source=status_check event=button_schedule button=status_check_button
+2026-12-28 14:35:51,861 [INFO] 전송 완료 pc=PC01 source=status_check event=button_schedule button=status_check_button
+2026-12-28 14:35:51,861 [INFO] 전송 완료 pc=PC02 source=status_check event=button_schedule button=status_check_button
+2026-12-28 14:35:51,861 [INFO] 전송 완료 pc=PC03 source=status_check event=button_schedule button=status_check_button
+2026-12-28 14:35:51,861 [INFO] 전송 완료 pc=PC04 source=status_check event=button_schedule button=status_check_button
+2026-12-28 14:35:51,861 [INFO] 전송 완료 pc=PC05 source=status_check event=button_schedule button=status_check_button
+2026-12-28 14:35:51,861 [INFO] 전송 완료 pc=PC06 source=status_check event=button_schedule button=status_check_button
+2026-12-28 14:35:51,862 [INFO] 전송 완료 pc=PC07 source=status_check event=button_schedule button=status_check_button
+2026-12-28 14:35:51,862 [INFO] 전송 완료 pc=PC08 source=status_check event=button_schedule button=status_check_button
+2026-12-28 14:50:20,233 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=우편
+2026-12-28 14:50:20,234 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=우편
+2026-12-28 14:50:20,234 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=우편
+2026-12-28 14:50:20,234 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=우편
+2026-12-28 14:50:20,234 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=우편
+2026-12-28 14:50:20,234 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=우편
+2026-12-28 14:50:20,234 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=우편
+2026-12-28 14:50:20,234 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=우편
+2026-12-28 14:53:12,843 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 14:53:12,848 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 14:53:12,852 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 14:53:12,859 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 14:53:12,864 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 14:53:12,870 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 14:53:12,879 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 14:53:12,885 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 14:53:12,889 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 14:53:12,894 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 14:53:12,898 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 14:53:12,903 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 14:53:12,908 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 14:53:12,914 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 14:53:12,918 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 14:53:12,933 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 14:53:22,169 [INFO] 전송 완료 pc=PC01 source=web event=button_schedule button=스킬북분해
+2026-12-28 15:03:16,657 [INFO] 전송 완료 pc=PC01 source=web event=button_schedule button=일괄사용
+2026-12-28 15:03:21,222 [INFO] 전송 완료 pc=PC01 source=web event=button_schedule button=스킬북분해
+2026-12-28 15:05:35,852 [INFO] GUI 통신 종료: [WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다
+2026-12-28 15:05:35,853 [INFO] GUI 연결 해제
+2026-12-28 15:05:49,600 [INFO] 서버 시작: 192.168.50.29:5000
+2026-12-28 15:05:53,459 [INFO] connect 성공: PC07 (sid=YT0RcgAzLHoHA7ozAAAC)
+2026-12-28 15:05:53,460 [INFO] 전송 완료 pc=PC07 source=connect event=reqAccount button=-
+2026-12-28 15:05:53,489 [INFO] connect 성공: PC03 (sid=fXnaPLjIoHGZxdMyAAAD)
+2026-12-28 15:05:53,489 [INFO] 전송 완료 pc=PC03 source=connect event=reqAccount button=-
+2026-12-28 15:05:54,287 [INFO] connect 성공: PC01 (sid=kwIVf4NLwHkzYsBwAAAF)
+2026-12-28 15:05:54,288 [INFO] 전송 완료 pc=PC01 source=connect event=reqAccount button=-
+2026-12-28 15:05:54,377 [INFO] connect 성공: PC05 (sid=dYfrOVINCMNYIhvYAAAH)
+2026-12-28 15:05:54,378 [INFO] 전송 완료 pc=PC05 source=connect event=reqAccount button=-
+2026-12-28 15:05:54,620 [INFO] connect 성공: PC02 (sid=3si4zLpK0bQPgaV0AAAJ)
+2026-12-28 15:05:54,620 [INFO] 전송 완료 pc=PC02 source=connect event=reqAccount button=-
+2026-12-28 15:05:54,809 [INFO] connect 성공: PC08 (sid=R2TeosRCX0BT_dSJAAAL)
+2026-12-28 15:05:54,809 [INFO] 전송 완료 pc=PC08 source=connect event=reqAccount button=-
+2026-12-28 15:05:55,127 [INFO] connect 성공: PC06 (sid=wZk-PavHr0vleQOfAAAN)
+2026-12-28 15:05:55,127 [INFO] 전송 완료 pc=PC06 source=connect event=reqAccount button=-
+2026-12-28 15:05:55,250 [INFO] connect 성공: PC04 (sid=hgEx_IfQIdXHYiP5AAAP)
+2026-12-28 15:05:55,250 [INFO] 전송 완료 pc=PC04 source=connect event=reqAccount button=-
+2026-12-28 15:06:02,118 [INFO] GUI 연결
+2026-12-28 15:06:08,523 [INFO] 전송 완료 pc=PC01 source=set_account event=reqAccount button=-
+2026-12-28 15:06:08,523 [INFO] 전송 완료 pc=PC02 source=set_account event=reqAccount button=-
+2026-12-28 15:06:08,523 [INFO] 전송 완료 pc=PC03 source=set_account event=reqAccount button=-
+2026-12-28 15:06:08,523 [INFO] 전송 완료 pc=PC04 source=set_account event=reqAccount button=-
+2026-12-28 15:06:08,523 [INFO] 전송 완료 pc=PC05 source=set_account event=reqAccount button=-
+2026-12-28 15:06:08,523 [INFO] 전송 완료 pc=PC06 source=set_account event=reqAccount button=-
+2026-12-28 15:06:08,524 [INFO] 전송 완료 pc=PC07 source=set_account event=reqAccount button=-
+2026-12-28 15:06:08,524 [INFO] 전송 완료 pc=PC08 source=set_account event=reqAccount button=-
+2026-12-28 15:06:25,980 [INFO] 전송 완료 pc=PC01 source=web event=button_schedule button=일괄사용
+2026-12-28 15:06:28,603 [INFO] 전송 완료 pc=PC01 source=web event=button_schedule button=스킬북분해
+2026-12-28 15:07:38,826 [INFO] 전송 완료 pc=PC01 source=web event=update_code button=CODE
+2026-12-28 15:07:39,080 [INFO] 연결 해제 pc=PC01 reason=transport close
+2026-12-28 15:08:21,402 [INFO] connect 성공: PC01 (sid=AY-JxWMhTatlVkQ-AAAR)
+2026-12-28 15:08:21,403 [INFO] 전송 완료 pc=PC01 source=connect event=reqAccount button=-
+2026-12-28 15:08:37,469 [INFO] 전송 완료 pc=PC01 source=web event=button_schedule button=일괄사용
+2026-12-28 15:08:40,701 [INFO] 전송 완료 pc=PC01 source=web event=button_schedule button=스킬북분해
+2026-12-28 15:19:13,729 [INFO] GUI 통신 종료: [WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다
+2026-12-28 15:19:13,729 [INFO] GUI 연결 해제
+2026-12-28 15:21:33,693 [INFO] 서버 시작: 192.168.50.29:5000
+2026-12-28 15:21:33,783 [INFO] connect 성공: PC03 (sid=8PT-QTm25xIweJt0AAAC)
+2026-12-28 15:21:33,783 [INFO] 전송 완료 pc=PC03 source=connect event=reqAccount button=-
+2026-12-28 15:21:33,819 [INFO] connect 성공: PC01 (sid=wXWGYZxP5zd8DVixAAAE)
+2026-12-28 15:21:33,819 [INFO] 전송 완료 pc=PC01 source=connect event=reqAccount button=-
+2026-12-28 15:21:33,842 [INFO] connect 성공: PC02 (sid=7YQzaPH0YyGjg869AAAF)
+2026-12-28 15:21:33,842 [INFO] 전송 완료 pc=PC02 source=connect event=reqAccount button=-
+2026-12-28 15:21:34,255 [INFO] connect 성공: PC04 (sid=F365hXRpWzZhwKNXAAAH)
+2026-12-28 15:21:34,255 [INFO] 전송 완료 pc=PC04 source=connect event=reqAccount button=-
+2026-12-28 15:21:34,379 [INFO] connect 성공: PC06 (sid=1PTJeYsmUlBKMNLvAAAJ)
+2026-12-28 15:21:34,379 [INFO] 전송 완료 pc=PC06 source=connect event=reqAccount button=-
+2026-12-28 15:21:34,569 [INFO] connect 성공: PC08 (sid=xrpC6p7YW1kWv-UkAAAL)
+2026-12-28 15:21:34,570 [INFO] 전송 완료 pc=PC08 source=connect event=reqAccount button=-
+2026-12-28 15:21:34,644 [INFO] connect 성공: PC05 (sid=mOAwWD0CpU5SYOcrAAAN)
+2026-12-28 15:21:34,644 [INFO] 전송 완료 pc=PC05 source=connect event=reqAccount button=-
+2026-12-28 15:21:34,894 [INFO] connect 성공: PC07 (sid=Rfz_IqiklxgbsBmyAAAP)
+2026-12-28 15:21:34,894 [INFO] 전송 완료 pc=PC07 source=connect event=reqAccount button=-
+2026-12-28 15:36:13,285 [INFO] 전송 완료 pc=PC03 source=web event=button_schedule button=오만1층
+2026-12-28 15:46:05,194 [INFO] 전송 완료 pc=PC07 source=web event=button_schedule button=상아탑3층
+2026-12-28 15:46:08,096 [INFO] 전송 완료 pc=PC08 source=web event=button_schedule button=상아탑3층
+2026-12-28 15:58:42,588 [INFO] 전송 완료 pc=PC01 source=status_check event=button_schedule button=status_check_button
+2026-12-28 15:58:42,588 [INFO] 전송 완료 pc=PC02 source=status_check event=button_schedule button=status_check_button
+2026-12-28 15:58:42,588 [INFO] 전송 완료 pc=PC03 source=status_check event=button_schedule button=status_check_button
+2026-12-28 15:58:42,588 [INFO] 전송 완료 pc=PC04 source=status_check event=button_schedule button=status_check_button
+2026-12-28 15:58:42,588 [INFO] 전송 완료 pc=PC05 source=status_check event=button_schedule button=status_check_button
+2026-12-28 15:58:42,588 [INFO] 전송 완료 pc=PC06 source=status_check event=button_schedule button=status_check_button
+2026-12-28 15:58:42,588 [INFO] 전송 완료 pc=PC07 source=status_check event=button_schedule button=status_check_button
+2026-12-28 15:58:42,589 [INFO] 전송 완료 pc=PC08 source=status_check event=button_schedule button=status_check_button
+2026-12-28 16:00:04,781 [INFO] 전송 완료 pc=PC03 source=web event=button_schedule button=오만1층
+2026-12-28 16:01:40,101 [INFO] 전송 완료 pc=PC07 source=web event=button_schedule button=상아탑3층
+2026-12-28 16:17:52,014 [ERROR] Invalid session dtBglajKip58-VMeAAAc (further occurrences of this error will be logged with level INFO)
+2026-12-28 16:28:42,916 [INFO] 전송 완료 pc=PC01 source=status_check event=button_schedule button=status_check_button
+2026-12-28 16:28:42,916 [INFO] 전송 완료 pc=PC02 source=status_check event=button_schedule button=status_check_button
+2026-12-28 16:28:42,916 [INFO] 전송 완료 pc=PC03 source=status_check event=button_schedule button=status_check_button
+2026-12-28 16:28:42,916 [INFO] 전송 완료 pc=PC04 source=status_check event=button_schedule button=status_check_button
+2026-12-28 16:28:42,916 [INFO] 전송 완료 pc=PC05 source=status_check event=button_schedule button=status_check_button
+2026-12-28 16:28:42,917 [INFO] 전송 완료 pc=PC06 source=status_check event=button_schedule button=status_check_button
+2026-12-28 16:28:42,917 [INFO] 전송 완료 pc=PC07 source=status_check event=button_schedule button=status_check_button
+2026-12-28 16:28:42,917 [INFO] 전송 완료 pc=PC08 source=status_check event=button_schedule button=status_check_button
+2026-12-28 16:45:06,968 [INFO] 서버 시작: 0.0.0.0:5000
+2026-12-28 16:45:08,028 [INFO] connect 성공: PC08 (sid=v_hXjKPdYsLp7iTSAAAB)
+2026-12-28 16:45:08,028 [INFO] 전송 완료 pc=PC08 source=connect event=reqAccount button=-
+2026-12-28 16:45:08,101 [INFO] connect 성공: PC05 (sid=DKvOqzb3_C7YQQmEAAAD)
+2026-12-28 16:45:08,102 [INFO] 전송 완료 pc=PC05 source=connect event=reqAccount button=-
+2026-12-28 16:45:08,630 [INFO] connect 성공: PC04 (sid=mOLFeT1cchVzQmPCAAAF)
+2026-12-28 16:45:08,630 [INFO] 전송 완료 pc=PC04 source=connect event=reqAccount button=-
+2026-12-28 16:45:08,745 [INFO] connect 성공: PC03 (sid=AuNn4_boKYaLyMg7AAAH)
+2026-12-28 16:45:08,745 [INFO] 전송 완료 pc=PC03 source=connect event=reqAccount button=-
+2026-12-28 16:45:08,852 [INFO] connect 성공: PC02 (sid=FuEWoo74eVbc9NWdAAAJ)
+2026-12-28 16:45:08,853 [INFO] 전송 완료 pc=PC02 source=connect event=reqAccount button=-
+2026-12-28 16:45:09,023 [INFO] connect 성공: PC06 (sid=advAeoKimY1YbXz1AAAM)
+2026-12-28 16:45:09,023 [INFO] 전송 완료 pc=PC06 source=connect event=reqAccount button=-
+2026-12-28 16:45:09,064 [INFO] connect 성공: PC01 (sid=U9_eR3_TIH_jfsI9AAAN)
+2026-12-28 16:45:09,064 [INFO] 전송 완료 pc=PC01 source=connect event=reqAccount button=-
+2026-12-28 16:45:09,623 [INFO] connect 성공: PC07 (sid=w__4IwjXq7UOLfezAAAP)
+2026-12-28 16:45:09,623 [INFO] 전송 완료 pc=PC07 source=connect event=reqAccount button=-
+2026-12-28 16:46:37,454 [INFO] 연결 해제 pc=PC01 reason=transport close
+2026-12-28 16:49:04,530 [INFO] connect 성공: PC01 (sid=aXTn2Dv6YMVw48MAAAAR)
+2026-12-28 16:49:04,530 [INFO] 전송 완료 pc=PC01 source=connect event=reqAccount button=-
+2026-12-28 16:51:40,641 [INFO] 전송 완료 pc=PC01 source=web event=button_schedule button=스킬북분해
+2026-12-28 16:58:35,627 [INFO] 전송 완료 pc=PC07 source=web event=button_schedule button=상아탑3층
+2026-12-28 16:59:11,833 [INFO] 전송 완료 pc=PC08 source=web event=button_schedule button=상아탑3층
+2026-12-28 17:02:58,750 [INFO] 연결 해제 pc=PC02 reason=transport close
+2026-12-28 17:05:58,600 [INFO] connect 성공: PC02 (sid=j7SDbCkvzmoLS2B5AAAT)
+2026-12-28 17:05:58,601 [INFO] 전송 완료 pc=PC02 source=connect event=reqAccount button=-
+2026-12-28 17:11:09,055 [INFO] 연결 해제 pc=PC03 reason=transport close
+2026-12-28 17:11:46,303 [INFO] connect 성공: PC03 (sid=MtyX-45YjAOSGrN3AAAV)
+2026-12-28 17:11:46,303 [INFO] 전송 완료 pc=PC03 source=connect event=reqAccount button=-
+2026-12-28 17:16:33,173 [INFO] 연결 해제 pc=PC04 reason=transport close
+2026-12-28 17:17:34,663 [INFO] connect 성공: PC04 (sid=qvGthgydfyV24XBgAAAX)
+2026-12-28 17:17:34,663 [INFO] 전송 완료 pc=PC04 source=connect event=reqAccount button=-
+2026-12-28 17:19:19,474 [INFO] 연결 해제 pc=PC05 reason=transport close
+2026-12-28 17:21:19,928 [INFO] connect 성공: PC05 (sid=d1LV2Rrwyf_kLgwEAAAZ)
+2026-12-28 17:21:19,928 [INFO] 전송 완료 pc=PC05 source=connect event=reqAccount button=-
+2026-12-28 17:23:21,647 [INFO] 연결 해제 pc=PC06 reason=transport close
+2026-12-28 17:24:30,083 [INFO] connect 성공: PC06 (sid=ErJ3VQNF6QoBMKKMAAAb)
+2026-12-28 17:24:30,083 [INFO] 전송 완료 pc=PC06 source=connect event=reqAccount button=-
+2026-12-28 17:26:52,246 [INFO] 전송 완료 pc=PC04 source=set_account event=reqAccount button=-
+2026-12-28 17:26:54,782 [INFO] 전송 완료 pc=PC04 source=web event=button_schedule button=창정렬
+2026-12-28 17:28:41,796 [INFO] 전송 완료 pc=PC04 source=web event=button_schedule button=초기화
+2026-12-28 17:29:26,624 [ERROR] Invalid session oYUwGy50NJTZFw6fAAAk (further occurrences of this error will be logged with level INFO)
+2026-12-28 17:30:10,082 [INFO] 연결 해제 pc=PC07 reason=transport close
+2026-12-28 17:30:52,579 [INFO] connect 성공: PC07 (sid=a1KEo2BzTboRc7HwAAAd)
+2026-12-28 17:30:52,580 [INFO] 전송 완료 pc=PC07 source=connect event=reqAccount button=-
+2026-12-28 17:32:49,702 [INFO] 연결 해제 pc=PC08 reason=transport close
+2026-12-28 17:33:40,319 [INFO] connect 성공: PC08 (sid=s-7gKwke7pDPxEciAAAf)
+2026-12-28 17:33:40,319 [INFO] 전송 완료 pc=PC08 source=connect event=reqAccount button=-
+2026-12-28 17:34:21,282 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 17:34:21,283 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 17:34:21,283 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 17:34:21,283 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 17:34:21,283 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 17:34:21,283 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 17:34:21,283 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 17:34:21,283 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 17:34:32,768 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=이벤트던전
+2026-12-28 17:34:32,768 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=이벤트던전
+2026-12-28 17:34:32,768 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=이벤트던전
+2026-12-28 17:34:32,768 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=이벤트던전
+2026-12-28 17:34:32,768 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=이벤트던전
+2026-12-28 17:34:32,768 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=이벤트던전
+2026-12-28 17:34:32,768 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=이벤트던전
+2026-12-28 17:34:32,768 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=이벤트던전
+2026-12-28 17:35:53,743 [INFO] 전송 완료 pc=PC04 source=web event=button_schedule button=아이템삭제
+2026-12-28 17:36:13,101 [INFO] 전송 완료 pc=PC01 source=all_pcs event=update_code button=CODE
+2026-12-28 17:36:13,101 [INFO] 전송 완료 pc=PC02 source=all_pcs event=update_code button=CODE
+2026-12-28 17:36:13,101 [INFO] 전송 완료 pc=PC03 source=all_pcs event=update_code button=CODE
+2026-12-28 17:36:13,101 [INFO] 전송 완료 pc=PC04 source=all_pcs event=update_code button=CODE
+2026-12-28 17:36:13,101 [INFO] 전송 완료 pc=PC05 source=all_pcs event=update_code button=CODE
+2026-12-28 17:36:13,101 [INFO] 전송 완료 pc=PC06 source=all_pcs event=update_code button=CODE
+2026-12-28 17:36:13,101 [INFO] 전송 완료 pc=PC07 source=all_pcs event=update_code button=CODE
+2026-12-28 17:36:13,101 [INFO] 전송 완료 pc=PC08 source=all_pcs event=update_code button=CODE
+2026-12-28 17:36:13,278 [INFO] 연결 해제 pc=PC02 reason=transport close
+2026-12-28 17:36:13,294 [INFO] 연결 해제 pc=PC08 reason=transport close
+2026-12-28 17:36:13,302 [INFO] 연결 해제 pc=PC05 reason=transport close
+2026-12-28 17:36:13,343 [INFO] 연결 해제 pc=PC03 reason=transport close
+2026-12-28 17:36:13,345 [INFO] 연결 해제 pc=PC04 reason=transport close
+2026-12-28 17:36:13,405 [INFO] 연결 해제 pc=PC07 reason=transport close
+2026-12-28 17:36:13,447 [INFO] 연결 해제 pc=PC01 reason=transport close
+2026-12-28 17:36:13,524 [INFO] 연결 해제 pc=PC06 reason=transport close
+2026-12-28 17:36:32,106 [INFO] connect 성공: PC02 (sid=4_wuK_7MJscjndooAAAh)
+2026-12-28 17:36:32,106 [INFO] 전송 완료 pc=PC02 source=connect event=reqAccount button=-
+2026-12-28 17:36:32,444 [INFO] connect 성공: PC08 (sid=8LPQOsFUud3xzH-GAAAj)
+2026-12-28 17:36:32,444 [INFO] 전송 완료 pc=PC08 source=connect event=reqAccount button=-
+2026-12-28 17:36:32,792 [INFO] connect 성공: PC05 (sid=4rIBARZDZaSLrWA0AAAl)
+2026-12-28 17:36:32,792 [INFO] 전송 완료 pc=PC05 source=connect event=reqAccount button=-
+2026-12-28 17:36:33,967 [INFO] connect 성공: PC07 (sid=m-aZIsRtT6bMIDdzAAAo)
+2026-12-28 17:36:33,967 [INFO] 전송 완료 pc=PC07 source=connect event=reqAccount button=-
+2026-12-28 17:36:33,985 [INFO] connect 성공: PC04 (sid=BFe1Sm2OCinBBDMIAAAp)
+2026-12-28 17:36:33,985 [INFO] 전송 완료 pc=PC04 source=connect event=reqAccount button=-
+2026-12-28 17:36:35,612 [INFO] connect 성공: PC03 (sid=Lp5Trx0GIWk6PBO0AAAr)
+2026-12-28 17:36:35,612 [INFO] 전송 완료 pc=PC03 source=connect event=reqAccount button=-
+2026-12-28 17:36:47,656 [INFO] connect 성공: PC06 (sid=ykPyqIVXm_pW8wy3AAAt)
+2026-12-28 17:36:47,656 [INFO] 전송 완료 pc=PC06 source=connect event=reqAccount button=-
+2026-12-28 17:36:54,112 [INFO] connect 성공: PC01 (sid=_8aNfr2OLPM8WqkNAAAv)
+2026-12-28 17:36:54,113 [INFO] 전송 완료 pc=PC01 source=connect event=reqAccount button=-
+2026-12-28 17:37:00,820 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=초기화
+2026-12-28 17:37:00,820 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=초기화
+2026-12-28 17:37:00,821 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=초기화
+2026-12-28 17:37:00,821 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=초기화
+2026-12-28 17:37:00,821 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=초기화
+2026-12-28 17:37:00,821 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=초기화
+2026-12-28 17:37:00,821 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=초기화
+2026-12-28 17:37:00,821 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=초기화
+2026-12-28 17:37:06,942 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 17:37:06,943 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 17:37:06,943 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 17:37:06,943 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 17:37:06,943 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 17:37:06,943 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 17:37:06,943 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 17:37:06,943 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 17:37:11,315 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=이벤트상점
+2026-12-28 17:37:11,315 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=이벤트상점
+2026-12-28 17:37:11,315 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=이벤트상점
+2026-12-28 17:37:11,315 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=이벤트상점
+2026-12-28 17:37:11,316 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=이벤트상점
+2026-12-28 17:37:11,316 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=이벤트상점
+2026-12-28 17:37:11,316 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=이벤트상점
+2026-12-28 17:37:11,316 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=이벤트상점
+2026-12-28 17:51:44,740 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=아이템분해
+2026-12-28 17:51:44,740 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=아이템분해
+2026-12-28 17:51:44,740 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=아이템분해
+2026-12-28 17:51:44,740 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=아이템분해
+2026-12-28 17:51:44,740 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=아이템분해
+2026-12-28 17:51:44,741 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=아이템분해
+2026-12-28 17:51:44,741 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=아이템분해
+2026-12-28 17:51:44,741 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=아이템분해
+2026-12-28 17:54:50,211 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=파티던전
+2026-12-28 17:54:50,211 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=파티던전
+2026-12-28 17:54:50,211 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=파티던전
+2026-12-28 17:54:50,212 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=파티던전
+2026-12-28 17:54:50,212 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=파티던전
+2026-12-28 17:54:50,212 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=파티던전
+2026-12-28 17:54:50,212 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=파티던전
+2026-12-28 17:54:50,212 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=파티던전
+2026-12-28 17:58:34,033 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=파던입장
+2026-12-28 17:58:34,033 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=파던입장
+2026-12-28 17:58:34,033 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=파던입장
+2026-12-28 17:58:34,034 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=파던입장
+2026-12-28 17:58:34,034 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=파던입장
+2026-12-28 17:58:34,034 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=파던입장
+2026-12-28 17:58:34,034 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=파던입장
+2026-12-28 17:58:34,034 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=파던입장
+2026-12-28 18:04:30,686 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=파티해제
+2026-12-28 18:04:30,687 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=파티해제
+2026-12-28 18:04:30,687 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=파티해제
+2026-12-28 18:04:30,687 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=파티해제
+2026-12-28 18:04:30,687 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=파티해제
+2026-12-28 18:04:30,687 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=파티해제
+2026-12-28 18:04:30,687 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=파티해제
+2026-12-28 18:04:30,687 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=파티해제
+2026-12-28 18:20:54,465 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 18:20:54,470 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 18:20:54,474 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 18:20:54,479 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 18:20:54,483 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 18:20:54,488 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 18:20:54,494 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 18:20:54,498 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 18:20:54,503 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 18:20:54,508 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 18:20:54,511 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 18:20:54,516 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 18:20:54,521 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 18:20:54,525 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 18:20:54,529 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=아가시온
+2026-12-28 18:20:54,536 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=일괄사용
+2026-12-28 18:21:01,580 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=고급분해OFF
+2026-12-28 18:21:01,580 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=고급분해OFF
+2026-12-28 18:21:01,580 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=고급분해OFF
+2026-12-28 18:21:01,580 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=고급분해OFF
+2026-12-28 18:21:01,580 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=고급분해OFF
+2026-12-28 18:21:01,580 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=고급분해OFF
+2026-12-28 18:21:01,580 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=고급분해OFF
+2026-12-28 18:21:01,580 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=고급분해OFF
+2026-12-28 18:24:41,776 [INFO] 전송 완료 pc=PC01 source=status_check event=button_schedule button=status_check_button
+2026-12-28 18:24:41,776 [INFO] 전송 완료 pc=PC02 source=status_check event=button_schedule button=status_check_button
+2026-12-28 18:24:41,776 [INFO] 전송 완료 pc=PC03 source=status_check event=button_schedule button=status_check_button
+2026-12-28 18:24:41,776 [INFO] 전송 완료 pc=PC04 source=status_check event=button_schedule button=status_check_button
+2026-12-28 18:24:41,776 [INFO] 전송 완료 pc=PC05 source=status_check event=button_schedule button=status_check_button
+2026-12-28 18:24:41,776 [INFO] 전송 완료 pc=PC06 source=status_check event=button_schedule button=status_check_button
+2026-12-28 18:24:41,776 [INFO] 전송 완료 pc=PC07 source=status_check event=button_schedule button=status_check_button
+2026-12-28 18:24:41,777 [INFO] 전송 완료 pc=PC08 source=status_check event=button_schedule button=status_check_button
+2026-12-28 18:41:42,039 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=우편
+2026-12-28 18:41:42,039 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=우편
+2026-12-28 18:41:42,039 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=우편
+2026-12-28 18:41:42,039 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=우편
+2026-12-28 18:41:42,039 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=우편
+2026-12-28 18:41:42,039 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=우편
+2026-12-28 18:41:42,039 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=우편
+2026-12-28 18:41:42,039 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=우편
+2026-12-28 18:45:37,897 [INFO] 전송 완료 pc=PC02 source=web event=button_schedule button=초기화
+2026-12-28 19:29:39,074 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=이벤트상점
+2026-12-28 19:29:39,074 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=이벤트상점
+2026-12-28 19:29:39,074 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=이벤트상점
+2026-12-28 19:29:39,074 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=이벤트상점
+2026-12-28 19:29:39,075 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=이벤트상점
+2026-12-28 19:29:39,075 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=이벤트상점
+2026-12-28 19:29:39,075 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=이벤트상점
+2026-12-28 19:29:39,075 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=이벤트상점
+2026-12-28 19:40:03,157 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=고급분해ON
+2026-12-28 19:40:03,157 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=고급분해ON
+2026-12-28 19:40:03,157 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=고급분해ON
+2026-12-28 19:40:03,157 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=고급분해ON
+2026-12-28 19:40:03,157 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=고급분해ON
+2026-12-28 19:40:03,158 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=고급분해ON
+2026-12-28 19:40:03,158 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=고급분해ON
+2026-12-28 19:40:03,158 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=고급분해ON
+2026-12-28 19:48:31,602 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=아이템분해
+2026-12-28 19:48:31,602 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=아이템분해
+2026-12-28 19:48:31,602 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=아이템분해
+2026-12-28 19:48:31,602 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=아이템분해
+2026-12-28 19:48:31,602 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=아이템분해
+2026-12-28 19:48:31,602 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=아이템분해
+2026-12-28 19:48:31,602 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=아이템분해
+2026-12-28 19:48:31,603 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=아이템분해
+2026-12-28 19:48:39,126 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=격전의섬60레벨
+2026-12-28 19:48:39,127 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=격전의섬60레벨
+2026-12-28 19:48:39,127 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=격전의섬60레벨
+2026-12-28 19:48:39,127 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=격전의섬60레벨
+2026-12-28 19:48:39,127 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=격전의섬60레벨
+2026-12-28 19:48:39,127 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=격전의섬60레벨
+2026-12-28 19:48:39,127 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=격전의섬60레벨
+2026-12-28 19:48:39,127 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=격전의섬60레벨
+2026-12-28 19:51:50,293 [INFO] 전송 완료 pc=PC01 source=all_pcs event=update_code button=CODE
+2026-12-28 19:51:50,293 [INFO] 전송 완료 pc=PC02 source=all_pcs event=update_code button=CODE
+2026-12-28 19:51:50,294 [INFO] 전송 완료 pc=PC03 source=all_pcs event=update_code button=CODE
+2026-12-28 19:51:50,294 [INFO] 전송 완료 pc=PC04 source=all_pcs event=update_code button=CODE
+2026-12-28 19:51:50,294 [INFO] 전송 완료 pc=PC05 source=all_pcs event=update_code button=CODE
+2026-12-28 19:51:50,294 [INFO] 전송 완료 pc=PC06 source=all_pcs event=update_code button=CODE
+2026-12-28 19:51:50,294 [INFO] 전송 완료 pc=PC07 source=all_pcs event=update_code button=CODE
+2026-12-28 19:51:50,294 [INFO] 전송 완료 pc=PC08 source=all_pcs event=update_code button=CODE
+2026-12-28 19:51:50,479 [INFO] 연결 해제 pc=PC02 reason=transport close
+2026-12-28 19:51:50,506 [INFO] 연결 해제 pc=PC05 reason=transport close
+2026-12-28 19:51:50,521 [INFO] 연결 해제 pc=PC08 reason=transport close
+2026-12-28 19:51:50,572 [INFO] 연결 해제 pc=PC07 reason=transport close
+2026-12-28 19:51:50,572 [INFO] 연결 해제 pc=PC04 reason=transport close
+2026-12-28 19:51:50,580 [INFO] 연결 해제 pc=PC03 reason=transport close
+2026-12-28 19:51:50,589 [INFO] 연결 해제 pc=PC06 reason=transport close
+2026-12-28 19:51:50,628 [INFO] 연결 해제 pc=PC01 reason=transport close
+2026-12-28 19:52:09,801 [INFO] connect 성공: PC02 (sid=tXalIy26lIx2ZQCjAAAx)
+2026-12-28 19:52:09,801 [INFO] 전송 완료 pc=PC02 source=connect event=reqAccount button=-
+2026-12-28 19:52:12,089 [INFO] connect 성공: PC05 (sid=Z6KZCtiqBURjWmYaAAAz)
+2026-12-28 19:52:12,089 [INFO] 전송 완료 pc=PC05 source=connect event=reqAccount button=-
+2026-12-28 19:52:12,877 [INFO] connect 성공: PC06 (sid=7rGzK1Xz5yIb8LUvAAA1)
+2026-12-28 19:52:12,877 [INFO] 전송 완료 pc=PC06 source=connect event=reqAccount button=-
+2026-12-28 19:52:13,761 [INFO] connect 성공: PC01 (sid=cvTsT2WcQWIMHhzpAAA3)
+2026-12-28 19:52:13,761 [INFO] 전송 완료 pc=PC01 source=connect event=reqAccount button=-
+2026-12-28 19:52:13,854 [INFO] connect 성공: PC08 (sid=So-we9r1apHFo5_WAAA5)
+2026-12-28 19:52:13,854 [INFO] 전송 완료 pc=PC08 source=connect event=reqAccount button=-
+2026-12-28 19:52:16,319 [INFO] connect 성공: PC04 (sid=ot2Hq0XD3GJkcohLAAA7)
+2026-12-28 19:52:16,319 [INFO] 전송 완료 pc=PC04 source=connect event=reqAccount button=-
+2026-12-28 19:52:17,586 [INFO] connect 성공: PC07 (sid=PNPLdIX_2pmV6QQbAAA9)
+2026-12-28 19:52:17,586 [INFO] 전송 완료 pc=PC07 source=connect event=reqAccount button=-
+2026-12-28 19:52:39,358 [INFO] connect 성공: PC03 (sid=Zcw-XveJ2QcDG4BHAAA_)
+2026-12-28 19:52:39,358 [INFO] 전송 완료 pc=PC03 source=connect event=reqAccount button=-
+2026-12-28 19:53:00,199 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=초기화
+2026-12-28 19:53:00,200 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=초기화
+2026-12-28 19:53:00,200 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=초기화
+2026-12-28 19:53:00,200 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=초기화
+2026-12-28 19:53:00,200 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=초기화
+2026-12-28 19:53:00,200 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=초기화
+2026-12-28 19:53:00,200 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=초기화
+2026-12-28 19:53:00,200 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=초기화
+2026-12-28 19:53:57,080 [INFO] 전송 완료 pc=PC01 source=web event=button_schedule button=초기화
+2026-12-28 19:56:42,254 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=파괴된성채60레벨
+2026-12-28 19:56:42,255 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=파괴된성채60레벨
+2026-12-28 19:56:42,255 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=파괴된성채60레벨
+2026-12-28 19:56:42,255 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=파괴된성채60레벨
+2026-12-28 19:56:42,255 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=파괴된성채60레벨
+2026-12-28 19:56:42,255 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=파괴된성채60레벨
+2026-12-28 19:56:42,255 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=파괴된성채60레벨
+2026-12-28 19:56:42,255 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=파괴된성채60레벨
+2026-12-28 20:05:03,248 [INFO] 서버 시작: 0.0.0.0:5000
+2026-12-28 20:05:06,085 [INFO] connect 성공: PC03 (sid=Zeqaa9eB53TxfhyjAAAB)
+2026-12-28 20:05:06,085 [INFO] 전송 완료 pc=PC03 source=connect event=reqAccount button=-
+2026-12-28 20:05:06,547 [INFO] connect 성공: PC08 (sid=8iNyDTF2GzoXuKiSAAAD)
+2026-12-28 20:05:06,547 [INFO] 전송 완료 pc=PC08 source=connect event=reqAccount button=-
+2026-12-28 20:05:06,789 [INFO] connect 성공: PC01 (sid=TbbC-eyZercG0eZ8AAAF)
+2026-12-28 20:05:06,789 [INFO] 전송 완료 pc=PC01 source=connect event=reqAccount button=-
+2026-12-28 20:05:07,371 [INFO] connect 성공: PC06 (sid=FaeIzX4FV8rhgjEJAAAI)
+2026-12-28 20:05:07,371 [INFO] 전송 완료 pc=PC06 source=connect event=reqAccount button=-
+2026-12-28 20:05:07,477 [INFO] connect 성공: PC07 (sid=vOywzVXJCsFdS5MWAAAJ)
+2026-12-28 20:05:07,477 [INFO] 전송 완료 pc=PC07 source=connect event=reqAccount button=-
+2026-12-28 20:05:07,730 [INFO] connect 성공: PC05 (sid=-5deBVEOMFmbm8gzAAAL)
+2026-12-28 20:05:07,730 [INFO] 전송 완료 pc=PC05 source=connect event=reqAccount button=-
+2026-12-28 20:05:08,812 [INFO] connect 성공: PC02 (sid=rwICINBWIjff-j8rAAAN)
+2026-12-28 20:05:08,813 [INFO] 전송 완료 pc=PC02 source=connect event=reqAccount button=-
+2026-12-28 20:05:10,090 [INFO] connect 성공: PC04 (sid=7iePOaJlEf5_vuZNAAAP)
+2026-12-28 20:05:10,090 [INFO] 전송 완료 pc=PC04 source=connect event=reqAccount button=-
+2026-12-28 20:57:11,110 [INFO] 전송 완료 pc=PC01 source=status_check event=button_schedule button=status_check_button
+2026-12-28 20:57:11,110 [INFO] 전송 완료 pc=PC02 source=status_check event=button_schedule button=status_check_button
+2026-12-28 20:57:11,110 [INFO] 전송 완료 pc=PC03 source=status_check event=button_schedule button=status_check_button
+2026-12-28 20:57:11,110 [INFO] 전송 완료 pc=PC04 source=status_check event=button_schedule button=status_check_button
+2026-12-28 20:57:11,110 [INFO] 전송 완료 pc=PC05 source=status_check event=button_schedule button=status_check_button
+2026-12-28 20:57:11,110 [INFO] 전송 완료 pc=PC06 source=status_check event=button_schedule button=status_check_button
+2026-12-28 20:57:11,111 [INFO] 전송 완료 pc=PC07 source=status_check event=button_schedule button=status_check_button
+2026-12-28 20:57:11,111 [INFO] 전송 완료 pc=PC08 source=status_check event=button_schedule button=status_check_button
+2026-12-28 21:27:11,589 [INFO] 전송 완료 pc=PC01 source=status_check event=button_schedule button=status_check_button
+2026-12-28 21:27:11,589 [INFO] 전송 완료 pc=PC02 source=status_check event=button_schedule button=status_check_button
+2026-12-28 21:27:11,589 [INFO] 전송 완료 pc=PC03 source=status_check event=button_schedule button=status_check_button
+2026-12-28 21:27:11,589 [INFO] 전송 완료 pc=PC04 source=status_check event=button_schedule button=status_check_button
+2026-12-28 21:27:11,589 [INFO] 전송 완료 pc=PC05 source=status_check event=button_schedule button=status_check_button
+2026-12-28 21:27:11,589 [INFO] 전송 완료 pc=PC06 source=status_check event=button_schedule button=status_check_button
+2026-12-28 21:27:11,589 [INFO] 전송 완료 pc=PC07 source=status_check event=button_schedule button=status_check_button
+2026-12-28 21:27:11,590 [INFO] 전송 완료 pc=PC08 source=status_check event=button_schedule button=status_check_button
+2026-12-28 21:28:05,056 [ERROR] Invalid session tpShi0vVxTAOHb05AAAS (further occurrences of this error will be logged with level INFO)
+2026-12-28 21:57:11,671 [INFO] 전송 완료 pc=PC01 source=status_check event=button_schedule button=아이템분해
+2026-12-28 21:57:11,671 [INFO] 전송 완료 pc=PC02 source=status_check event=button_schedule button=아이템분해
+2026-12-28 21:57:11,671 [INFO] 전송 완료 pc=PC03 source=status_check event=button_schedule button=아이템분해
+2026-12-28 21:57:11,671 [INFO] 전송 완료 pc=PC04 source=status_check event=button_schedule button=아이템분해
+2026-12-28 21:57:11,671 [INFO] 전송 완료 pc=PC05 source=status_check event=button_schedule button=아이템분해
+2026-12-28 21:57:11,672 [INFO] 전송 완료 pc=PC06 source=status_check event=button_schedule button=아이템분해
+2026-12-28 21:57:11,672 [INFO] 전송 완료 pc=PC07 source=status_check event=button_schedule button=아이템분해
+2026-12-28 21:57:11,672 [INFO] 전송 완료 pc=PC08 source=status_check event=button_schedule button=아이템분해
+2026-12-28 21:59:44,776 [INFO] 전송 완료 pc=PC04 source=web event=button_schedule button=초기화
+2026-12-28 22:07:54,859 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 22:07:54,859 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 22:07:54,860 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 22:07:54,860 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 22:07:54,860 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 22:07:54,860 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 22:07:54,860 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 22:07:54,860 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=아이템삭제
+2026-12-28 22:07:57,184 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=사냥
+2026-12-28 22:07:57,184 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=사냥
+2026-12-28 22:07:57,184 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=사냥
+2026-12-28 22:07:57,184 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=사냥
+2026-12-28 22:07:57,184 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=사냥
+2026-12-28 22:07:57,184 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=사냥
+2026-12-28 22:07:57,185 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=사냥
+2026-12-28 22:07:57,185 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=사냥
+2026-12-28 22:20:28,714 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=여명의사원60레벨
+2026-12-28 22:20:28,714 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=여명의사원60레벨
+2026-12-28 22:20:28,714 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=여명의사원60레벨
+2026-12-28 22:20:28,714 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=여명의사원60레벨
+2026-12-28 22:20:28,714 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=여명의사원60레벨
+2026-12-28 22:20:28,715 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=여명의사원60레벨
+2026-12-28 22:20:28,715 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=여명의사원60레벨
+2026-12-28 22:20:28,715 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=여명의사원60레벨
+2026-12-28 22:24:52,692 [INFO] 전송 완료 pc=PC01 source=all_pcs event=button_schedule button=시즌패스
+2026-12-28 22:24:52,692 [INFO] 전송 완료 pc=PC02 source=all_pcs event=button_schedule button=시즌패스
+2026-12-28 22:24:52,693 [INFO] 전송 완료 pc=PC03 source=all_pcs event=button_schedule button=시즌패스
+2026-12-28 22:24:52,693 [INFO] 전송 완료 pc=PC04 source=all_pcs event=button_schedule button=시즌패스
+2026-12-28 22:24:52,693 [INFO] 전송 완료 pc=PC05 source=all_pcs event=button_schedule button=시즌패스
+2026-12-28 22:24:52,693 [INFO] 전송 완료 pc=PC06 source=all_pcs event=button_schedule button=시즌패스
+2026-12-28 22:24:52,693 [INFO] 전송 완료 pc=PC07 source=all_pcs event=button_schedule button=시즌패스
+2026-12-28 22:24:52,693 [INFO] 전송 완료 pc=PC08 source=all_pcs event=button_schedule button=시즌패스
+2026-12-28 22:27:11,784 [INFO] 전송 완료 pc=PC01 source=status_check event=button_schedule button=status_check_button
+2026-12-28 22:27:11,784 [INFO] 전송 완료 pc=PC02 source=status_check event=button_schedule button=status_check_button
+2026-12-28 22:27:11,784 [INFO] 전송 완료 pc=PC03 source=status_check event=button_schedule button=status_check_button
+2026-12-28 22:27:11,784 [INFO] 전송 완료 pc=PC04 source=status_check event=button_schedule button=status_check_button
+2026-12-28 22:27:11,784 [INFO] 전송 완료 pc=PC05 source=status_check event=button_schedule button=status_check_button
+2026-12-28 22:27:11,784 [INFO] 전송 완료 pc=PC06 source=status_check event=button_schedule button=status_check_button
+2026-12-28 22:27:11,784 [INFO] 전송 완료 pc=PC07 source=status_check event=button_schedule button=status_check_button
+2026-12-28 22:27:11,785 [INFO] 전송 완료 pc=PC08 source=status_check event=button_schedule button=status_check_button
+2026-12-28 22:46:00,761 [INFO] 전송 완료 pc=PC01 source=schedule event=button_schedule button=우편
+2026-12-28 22:46:00,761 [INFO] 전송 완료 pc=PC02 source=schedule event=button_schedule button=우편
+2026-12-28 22:46:00,761 [INFO] 전송 완료 pc=PC03 source=schedule event=button_schedule button=우편
+2026-12-28 22:46:00,762 [INFO] 전송 완료 pc=PC04 source=schedule event=button_schedule button=우편
+2026-12-28 22:46:00,762 [INFO] 전송 완료 pc=PC05 source=schedule event=button_schedule button=우편
+2026-12-28 22:46:00,762 [INFO] 전송 완료 pc=PC06 source=schedule event=button_schedule button=우편
+2026-12-28 22:46:00,762 [INFO] 전송 완료 pc=PC07 source=schedule event=button_schedule button=우편
+2026-12-28 22:46:00,762 [INFO] 전송 완료 pc=PC08 source=schedule event=button_schedule button=우편
+2026-12-28 22:57:12,080 [INFO] 전송 완료 pc=PC01 source=status_check event=button_schedule button=status_check_button
+2026-12-28 22:57:12,080 [INFO] 전송 완료 pc=PC02 source=status_check event=button_schedule button=status_check_button
+2026-12-28 22:57:12,080 [INFO] 전송 완료 pc=PC03 source=status_check event=button_schedule button=status_check_button
+2026-12-28 22:57:12,080 [INFO] 전송 완료 pc=PC04 source=status_check event=button_schedule button=status_check_button
+2026-12-28 22:57:12,080 [INFO] 전송 완료 pc=PC05 source=status_check event=button_schedule button=status_check_button
+2026-12-28 22:57:12,080 [INFO] 전송 완료 pc=PC06 source=status_check event=button_schedule button=status_check_button
+2026-12-28 22:57:12,081 [INFO] 전송 완료 pc=PC07 source=status_check event=button_schedule button=status_check_button
+2026-12-28 22:57:12,081 [INFO] 전송 완료 pc=PC08 source=status_check event=button_schedule button=status_check_button
+2026-12-28 23:27:12,588 [INFO] 전송 완료 pc=PC01 source=status_check event=button_schedule button=아이템분해
+2026-12-28 23:27:12,635 [INFO] 전송 완료 pc=PC02 source=status_check event=button_schedule button=아이템분해
+2026-12-28 23:27:12,635 [INFO] 전송 완료 pc=PC03 source=status_check event=button_schedule button=아이템분해
+2026-12-28 23:27:12,636 [INFO] 전송 완료 pc=PC04 source=status_check event=button_schedule button=아이템분해
+2026-12-28 23:27:12,636 [INFO] 전송 완료 pc=PC05 source=status_check event=button_schedule button=아이템분해
+2026-12-28 23:27:12,636 [INFO] 전송 완료 pc=PC06 source=status_check event=button_schedule button=아이템분해
+2026-12-28 23:27:12,636 [INFO] 전송 완료 pc=PC07 source=status_check event=button_schedule button=아이템분해
+2026-12-28 23:27:12,636 [INFO] 전송 완료 pc=PC08 source=status_check event=button_schedule button=아이템분해
+2026-12-28 23:32:12,336 [INFO] 전송 완료 pc=PC05 source=web event=button_schedule button=상아탑3층
+2026-12-28 23:32:18,766 [INFO] 전송 완료 pc=PC06 source=web event=button_schedule button=상아탑3층
+2026-12-28 23:48:45,204 [INFO] 전송 완료 pc=PC06 source=web event=button_schedule button=상아탑3층
+2026-12-28 23:55:41,524 [INFO] 전송 완료 pc=PC06 source=web event=button_schedule button=상아탑3층
+2026-12-28 23:57:12,682 [INFO] 전송 완료 pc=PC01 source=status_check event=button_schedule button=status_check_button
+2026-12-28 23:57:12,682 [INFO] 전송 완료 pc=PC02 source=status_check event=button_schedule button=status_check_button
+2026-12-28 23:57:12,682 [INFO] 전송 완료 pc=PC03 source=status_check event=button_schedule button=status_check_button
+2026-12-28 23:57:12,682 [INFO] 전송 완료 pc=PC04 source=status_check event=button_schedule button=status_check_button
+2026-12-28 23:57:12,682 [INFO] 전송 완료 pc=PC05 source=status_check event=button_schedule button=status_check_button
+2026-12-28 23:57:12,682 [INFO] 전송 완료 pc=PC06 source=status_check event=button_schedule button=status_check_button
+2026-12-28 23:57:12,682 [INFO] 전송 완료 pc=PC07 source=status_check event=button_schedule button=status_check_button
+2026-12-28 23:57:12,682 [INFO] 전송 완료 pc=PC08 source=status_check event=button_schedule button=status_check_button

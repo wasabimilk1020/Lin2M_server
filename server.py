@@ -554,7 +554,7 @@ def load_buttons():
   return buttons
 
 
-def main(host="192.168.50.29", port=5000, gui_port=GUI_PORT, web=False, web_port=5002, web_dir=None, web_host="127.0.0.1"):
+def main(host="0.0.0.0", port=5000, gui_port=GUI_PORT, web=False, web_port=5002, web_dir=None, web_host="127.0.0.1"):
   server = gui = web_service = None
   try:
     server = WebSocketServer(host, port, buttons_by_pc=load_buttons())

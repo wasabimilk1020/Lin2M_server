@@ -284,53 +284,12 @@
             "subgroup": "여명의사원",
             "display_name": "70레벨"
         },
-        "봉인사원": {
+        "파티던전": {
             "x": 1145,
             "y": 378,
             "xRange": 10,
             "yRange": 10,
-            "charging": 0,
-            "subgroup": "파티던전"
-        },
-        "카이트해적": {
-            "x": 1145,
-            "y": 378,
-            "xRange": 10,
-            "yRange": 10,
-            "charging": 0,
-            "subgroup": "파티던전"
-        },
-        "네뷸라이트": {
-            "x": 1145,
-            "y": 378,
-            "xRange": 10,
-            "yRange": 10,
-            "charging": 0,
-            "subgroup": "파티던전"
-        },
-        "회색제단": {
-            "x": 1145,
-            "y": 378,
-            "xRange": 10,
-            "yRange": 10,
-            "charging": 0,
-            "subgroup": "파티던전"
-        },
-        "최후정원": {
-            "x": 1145,
-            "y": 378,
-            "xRange": 10,
-            "yRange": 10,
-            "charging": 0,
-            "subgroup": "파티던전"
-        },
-        "케트라": {
-            "x": 1145,
-            "y": 378,
-            "xRange": 10,
-            "yRange": 10,
-            "charging": 0,
-            "subgroup": "파티던전"
+            "charging": 0
         },
         "여왕개미": {
             "x": 0,
@@ -490,14 +449,16 @@
             "y": 0,
             "xRange": 0,
             "yRange": 0,
-            "charging": 15
+            "charging": 15,
+            "subgroup": "합성"
         },
         "아가합성": {
             "x": 0,
             "y": 0,
             "xRange": 0,
             "yRange": 0,
-            "charging": 15
+            "charging": 15,
+            "subgroup": "합성"
         },
         "아인하사": {
             "x": 10,
@@ -547,6 +508,13 @@
             "xRange": 0,
             "yRange": 0,
             "charging": 0
+        },
+        "혈맹잉크": {
+            "x": 0,
+            "y": 0,
+            "xRange": 0,
+            "yRange": 0,
+            "charging": 0
         }
     },
     "세팅": {
@@ -569,62 +537,62 @@
             "y": 25,
             "xRange": 40,
             "yRange": 40,
-            "charging": 0
+            "charging": 0,
+            "subgroup": "거리"
         },
         "제한없음": {
             "x": 15,
             "y": 25,
             "xRange": 40,
             "yRange": 40,
-            "charging": 0
+            "charging": 0,
+            "subgroup": "거리"
         },
         "바람": {
             "x": 15,
             "y": 25,
             "xRange": 40,
             "yRange": 40,
-            "charging": 0
+            "charging": 0,
+            "subgroup": "반지"
         },
         "불": {
             "x": 15,
             "y": 25,
             "xRange": 40,
             "yRange": 40,
-            "charging": 0
+            "charging": 0,
+            "subgroup": "반지"
         },
         "물": {
             "x": 15,
             "y": 25,
             "xRange": 40,
             "yRange": 40,
-            "charging": 0
+            "charging": 0,
+            "subgroup": "반지"
         },
-        "재시작": {
-            "x": 15,
-            "y": 25,
-            "xRange": 40,
-            "yRange": 40,
-            "charging": 0
+        "파티해제": {
+            "x": 0,
+            "y": 0,
+            "xRange": 0,
+            "yRange": 0,
+            "charging": 0,
+            "subgroup": "파티"
+        },
+        "파던입장": {
+            "x": 0,
+            "y": 0,
+            "xRange": 0,
+            "yRange": 0,
+            "charging": 0,
+            "subgroup": "파티"
         },
         "다이아": {
             "x": 15,
             "y": 25,
             "xRange": 40,
             "yRange": 40,
-            "charging": 0
-        },
-        "고급분해ON": {
-            "x": 0,
-            "y": 0,
-            "xRange": 0,
-            "yRange": 0,
-            "charging": 0
-        },
-        "고급분해OFF": {
-            "x": 0,
-            "y": 0,
-            "xRange": 0,
-            "yRange": 0,
             "charging": 0
         },
         "힐ON": {
@@ -648,7 +616,21 @@
             "yRange": 0,
             "charging": 0
         },
-        "파티해제": {
+        "재시작": {
+            "x": 15,
+            "y": 25,
+            "xRange": 40,
+            "yRange": 40,
+            "charging": 0
+        },
+        "고급분해ON": {
+            "x": 0,
+            "y": 0,
+            "xRange": 0,
+            "yRange": 0,
+            "charging": 0
+        },
+        "고급분해OFF": {
             "x": 0,
             "y": 0,
             "xRange": 0,
@@ -656,13 +638,6 @@
             "charging": 0
         },
         "귀환": {
-            "x": 0,
-            "y": 0,
-            "xRange": 0,
-            "yRange": 0,
-            "charging": 0
-        },
-        "파던입장": {
             "x": 0,
             "y": 0,
             "xRange": 0,
@@ -677,20 +652,6 @@
             "charging": 0
         },
         "CODE": {
-            "x": 0,
-            "y": 0,
-            "xRange": 0,
-            "yRange": 0,
-            "charging": 0
-        },
-        "희귀분해ON": {
-            "x": 15,
-            "y": 25,
-            "xRange": 40,
-            "yRange": 40,
-            "charging": 1
-        },
-        "희귀분해OFF": {
             "x": 0,
             "y": 0,
             "xRange": 0,
@@ -726,6 +687,34 @@
             "charging": 0
         },
         "초기화": {
+            "x": 0,
+            "y": 0,
+            "xRange": 0,
+            "yRange": 0,
+            "charging": 0
+        },
+        "희귀분해ON": {
+            "x": 15,
+            "y": 25,
+            "xRange": 40,
+            "yRange": 40,
+            "charging": 4
+        },
+        "희귀분해OFF": {
+            "x": 0,
+            "y": 0,
+            "xRange": 0,
+            "yRange": 0,
+            "charging": 0
+        },
+        "스킬분해ON": {
+            "x": 0,
+            "y": 0,
+            "xRange": 0,
+            "yRange": 0,
+            "charging": 0
+        },
+        "스킬분해OFF": {
             "x": 0,
             "y": 0,
             "xRange": 0,
