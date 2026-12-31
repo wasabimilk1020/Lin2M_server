@@ -82,7 +82,7 @@ class ServerCoreTest(unittest.TestCase):
       selected: [77, 20, 3, 4, 5], "character_list": {"C": 21}
     }, to="sid2")
     restored = self.make_server()
-    self.assertEqual(restored.gui_snapshot()["dungeon_schedule"]["selected"][group], selected)
+    self.assertEqual(restored.snapshot()["dungeon_schedule"]["selected"][group], selected)
     self.ws.set_dungeon_schedule(group, group + "999레벨")
     self.assertEqual(self.ws.dungeon_schedule[group], selected)
     self.ws.set_buttons("PC02", {"던전": {default: config}})
@@ -144,7 +144,7 @@ class ServerCoreTest(unittest.TestCase):
     ws.set_alerts(False)
     second = self.make_server()
     self.assertFalse(second.alerts)
-    self.assertEqual(len(second.gui_snapshot()["errors"]), 4)
+    self.assertEqual(len(second.snapshot()["errors"]), 4)
     second.delete_history()
     self.assertFalse(second.history.open_errors())
 
