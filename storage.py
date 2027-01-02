@@ -1,3 +1,5 @@
+import base64
+import json
 import sqlite3
 from contextlib import closing
 from datetime import datetime, timedelta
@@ -218,3 +220,59 @@ class DiamondStore:
       SELECT pc_id, character_name, game_server, diamond, updated_at
       FROM diamond_balance WHERE active = 1 ORDER BY pc_id, character_name
     ''', read=True)
+
+
+class DungeonTimeStore:
+  def __init__(self, db_path):
+    self.db_path = db_path
+    with closing(sqlite3.connect(db_path)) as db, db:
+      db.execute("""
+        CREATE TABLE IF NOT EXISTS dungeon_time (
+          pc_id TEXT NOT NULL,
+          character_name TEXT NOT NULL,
+          captured_at TEXT NOT NULL,
+          cards TEXT NOT NULL,
+          PRIMARY KEY (pc_id, character_name)
+        )
+      """)
+
+  def save(self, pc, name, data):
+    stamp = data.get("captured_at")
+    if not isinstance(stamp, str):
+      raise ValueError("던전 시간 캡처 시각 오류")
+    datetime.fromisoformat(stamp)
+
+    cards = {}
+    size = 0
+    for category in ("normal", "world"):
+      items = data.get(category)
+      if not isinstance(items, list) or not 1 <= len(items) <= 20:
+        raise ValueError(f"{category} 던전 카드 누락")
+      for item in items:
+        if not isinstance(item, str):
+          raise ValueError("던전 시간 이미지 형식 오류")
+        size += len(item)
+        if size > 900000:
+          raise ValueError("던전 시간 이미지 전송 용량 초과")
+        raw = base64.b64decode(item, validate=True)
+        if not raw.startswith(b"\xff\xd8") or not raw.endswith(b"\xff\xd9"):
+          raise ValueError("던전 시간 JPEG 형식 오류")
+      cards[category] = items
+
+    with closing(sqlite3.connect(self.db_path)) as db, db:
+      db.execute("""
+        INSERT INTO dungeon_time (pc_id, character_name, captured_at, cards)
+        VALUES (?, ?, ?, ?)
+        ON CONFLICT(pc_id, character_name) DO UPDATE SET
+          captured_at=excluded.captured_at, cards=excluded.cards
+      """, (pc, name, stamp, json.dumps(cards, separators=(",", ":"))))
+
+  def get(self, pc, name):
+    with closing(sqlite3.connect(self.db_path)) as db:
+      row = db.execute("""
+        SELECT captured_at, cards FROM dungeon_time
+        WHERE pc_id=? AND character_name=?
+      """, (pc, name)).fetchone()
+    if row is None:
+      return None
+    return {"captured_at": row[0], **json.loads(row[1])}

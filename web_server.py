@@ -96,6 +96,7 @@ class WebController:
     self.history_rev = 0
     self.diamond_rev = 0
     self.image_rev = 0
+    self.dungeon_time_rev = 0
     self.pending = set()
     self.server_errors = []
 
@@ -119,11 +120,14 @@ class WebController:
       self.history_rev += 1
     elif event == "diamond_changed":
       self.diamond_rev += 1
+    elif event == "dungeon_time_changed":
+      self.dungeon_time_rev += 1
     # 조회 응답은 웹 클라이언트에 브로드캐스트하지 않는다.
     return event in ("log", "set_account", "client_status", "command_sent", "task_finished",
                      "errors", "alerts", "schedule_times", "dungeon_schedule", "status_interval",
                      "status_schedule", "selection_changed", "rare_conditions", "history_changed",
-                     "history_deleted", "diamond_changed", "captured_image", "display_reset", "buttons_changed")
+                     "history_deleted", "diamond_changed", "captured_image", "display_reset", "buttons_changed",
+                     "dungeon_time_changed")
 
   def snapshot(self):
     server = self.server
@@ -155,7 +159,7 @@ class WebController:
             "times": raw["times"], "routines": ROUTINES, "dungeons": raw["dungeon_schedule"],
             "today": datetime.date.today().isoformat(),
             "historyRev": self.history_rev, "diamondRev": self.diamond_rev,
-            "imageRev": self.image_rev, "resultLabels": RESULT_LABELS,
+            "imageRev": self.image_rev, "dungeonTimeRev": self.dungeon_time_rev, "resultLabels": RESULT_LABELS,
             "failureResults": sorted(FAILURE_RESULTS), "excludedButtons": sorted(EXCLUDED_BUTTONS),
             "serverErrors": self.server_errors.copy()}
 
@@ -370,6 +374,12 @@ class WebController:
     s = self.server
     if action == "snapshot":
       return self.snapshot()
+    if action == "dungeon_time":
+      pc = self.pc(payload.get("pc"))
+      name = payload.get("name")
+      if not isinstance(name, str) or not name:
+        raise ValueError("캐릭터 이름 오류")
+      return s.dungeon_times.get(pc, name)
     if action == "button_config":
       return self.button_config(self.pc(payload.get("pc")))
     if action == "save_button_config":
@@ -551,7 +561,7 @@ class WebServer:
     try:
       result = self.controller.dispatch(payload)
       # 상태 변동 여부를 기존 notify로 전달하고, 오류 없는 응답만 전송한다.
-      if payload.get("action") not in ("snapshot", "history", "report", "diamonds", "images", "image", "button_config",
+      if payload.get("action") not in ("snapshot", "history", "report", "diamonds", "images", "image", "dungeon_time", "button_config",
                                        "push_status", "push_register", "push_remove", "push_test"):
         self.queue_state()
       return {"ok": True, "data": result}

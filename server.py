@@ -19,7 +19,7 @@ from shared import (
 )
 from schedule_manager import Scheduler
 from push_notifications import PushNotifications
-from storage import DiamondStore, ExecutionStore, STATUS_BUTTON
+from storage import DiamondStore, DungeonTimeStore, ExecutionStore, STATUS_BUTTON
 
 
 class WebSocketServer:
@@ -46,6 +46,7 @@ class WebSocketServer:
     self.alerts = self.history.alerts_enabled()
     self.push = PushNotifications(data_dir)
     self.diamonds = DiamondStore(Path(data_dir) / "diamond.db")
+    self.dungeon_times = DungeonTimeStore(Path(data_dir) / "dungeon_time.db")
     self.scheduler = Scheduler(self.run_scheduled, self.notify)
 
     self.interval_file = Path(data_dir) / "status_intervals.json"
@@ -60,6 +61,7 @@ class WebSocketServer:
     self.sio.on("logEvent", self.logEvent)
     self.sio.on("task_finished", self.task_finished)
     self.sio.on("captured_image", self.captured_image)
+    self.sio.on("dungeon_time", self.dungeon_time)
     self.sio.on("get_diamond", self.get_diamond)
     self.sio.on("execution_result", self.execution_result)
 
@@ -380,6 +382,23 @@ class WebSocketServer:
     with open(f"./image_files/{id}.png", "wb") as f:
       f.write(image_data)
     self.notify("captured_image", id, current_time, f"./image_files/{id}.png", computer_id)
+
+  def dungeon_time(self, sid, data):
+    pc = self.sid_to_pc.get(sid)
+    if pc is None or not isinstance(data, dict):
+      return {"ok": False, "error": "던전 시간 전송 정보 오류"}
+    name = data.get("name")
+    if not isinstance(name, str) or name not in self.characters_by_pc.get(pc, {}):
+      return {"ok": False, "error": "등록되지 않은 캐릭터"}
+    try:
+      self.dungeon_times.save(pc, name, data)
+    except (sqlite3.Error, TypeError, ValueError):
+      utils.logging.exception("던전 시간 저장 실패: %s / %s", pc, name)
+      return {"ok": False, "error": "던전 시간 서버 저장 실패"}
+    utils.logging.info("던전 시간 저장 완료: %s / %s (normal=%s, world=%s)",
+                       pc, name, len(data["normal"]), len(data["world"]))
+    self.notify("dungeon_time_changed", pc, name)
+    return {"ok": True}
 
   def get_diamond(self, sid, data):
     computer_id = self.sid_to_pc.get(sid)
