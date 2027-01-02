@@ -13,7 +13,6 @@ class Scheduler(schedule.Scheduler):
     super().__init__()
     self.dispatch = dispatch
     self.notify = notify
-    self.status_counts = {}
     self.intervals = {}
     self.times = []
     self.status = {}
@@ -73,13 +72,9 @@ class Scheduler(schedule.Scheduler):
       self.notify("status_schedule", pc_id, None, None)
 
   def _notify_next(self, pc_id, next_run):
-    button = "아이템분해" if self.status_counts.get(pc_id) == 2 else "status_check_button"
-    self.status[pc_id] = (next_run.strftime("%H:%M:%S"), button)
+    self.status[pc_id] = (next_run.strftime("%H:%M:%S"), "status_check_button")
     self.notify("status_schedule", pc_id, *self.status[pc_id])
 
   def _check_status(self, pc_id):
-    count = (self.status_counts.get(pc_id, 0) + 1) % 3
-    self.status_counts[pc_id] = count
-    button = "아이템분해" if count == 0 else "status_check_button"
-    self._dispatch(button, "status_check", pc_id)
+    self._dispatch("status_check_button", "status_check", pc_id)
     self._notify_next(pc_id, datetime.now() + timedelta(minutes=self.intervals.get(pc_id, STATUS_MINUTES)))

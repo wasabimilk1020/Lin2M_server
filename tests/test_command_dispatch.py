@@ -114,22 +114,26 @@ class CommandDispatchTest(unittest.TestCase):
       call("button_schedule", {"우편": [10, 20, 3, 4, 5], "character_list": {"C": 103}}, to="sid2"),
     ])
 
-  def test_status_cycle_on_server(self):
+  def test_status_schedule_only_checks_status(self):
     self.call("status", pc="PC01", enabled=True)
     scheduler = self.server.scheduler
     job, = scheduler.get_jobs("chkStatusSchedule_PC01")
-    for i in range(3):
+    self.assertEqual(scheduler.status["PC01"][1], "status_check_button")
+    for _ in range(6):
       job.run()
-      if i == 1:
-        self.assertEqual(scheduler.status["PC01"][1], "아이템분해")
+      self.assertEqual(scheduler.status["PC01"][1], "status_check_button")
     status = {"status_check_button": [1, 1, 1, 1, 1], "character_list": {}}
-    item = {"아이템분해": [10, 20, 3, 4, 5], "character_list": {"A": 101}}
     self.assertEqual(self.emit.call_args_list, [
-      call("button_schedule", status, to="sid1"),
-      call("button_schedule", status, to="sid1"),
-      call("button_schedule", item, to="sid1"),
-    ])
-    self.assertEqual(scheduler.status_counts["PC01"], 0)
+      call("button_schedule", status, to="sid1")
+    ] * 6)
     self.call("status", pc="PC01", enabled=False)
     self.assertFalse(scheduler.get_jobs("chkStatusSchedule_PC01"))
     self.assertNotIn("PC01", scheduler.status)
+    self.call("status", pc="PC01", enabled=True)
+    job, = scheduler.get_jobs("chkStatusSchedule_PC01")
+    job.run()
+    self.assertEqual(self.emit.call_args, call("button_schedule", status, to="sid1"))
+    self.assertEqual(self.run_command("아이템분해"), {"PC01": "전송 완료"})
+    self.emit.assert_called_with(
+      "button_schedule", {"아이템분해": [10, 20, 3, 4, 5], "character_list": {"A": 101}}, to="sid1"
+    )
